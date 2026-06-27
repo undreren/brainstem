@@ -23,7 +23,7 @@ Index: [delivery/github-discovery.md](../github-discovery.md). Architecture/test
 | 1 | Load issue | | 2 |
 | 2 | Refine gate | label `refined` + AC present | 3 |
 | 3 | Mark in progress | | 4 |
-| 4 | Branch from `main` | | 5 |
+| 4 | Branch from `dev` | | 5 |
 | 5 | Implement | | 6 |
 | 6 | CI loop | no code changed | 7 |
 | 7 | Commit & push | | 8 |
@@ -63,10 +63,10 @@ gh issue edit <n> --add-label "in-progress"
 
 User must be in the loop unless they explicitly invoked beast-mode.
 
-### 4. Branch from main
+### 4. Branch from dev
 
 ```bash
-git fetch origin main && git checkout main && git pull origin main
+git fetch origin dev && git checkout dev && git pull origin dev
 git checkout -b kba/issue<n>-<short-slug>
 ```
 
@@ -110,7 +110,7 @@ git push -u origin HEAD
 ### 8. PR
 
 ```bash
-gh pr create --base main --head kba/issue<n>-<slug> \
+gh pr create --base dev --head kba/issue<n>-<slug> \
   --title "<title> (#<n>)" \
   --body "<Summary + Test plan + Closes #<n>>"
 ```
@@ -164,4 +164,4 @@ Mark linked Cursor plan todo `completed` if present.
 | Next issue | not before current PR merged (unless user overrides) |
 | Close issue | not without merge confirmation |
 | PR scope | one issue per PR |
-| GitHub MCP | `gh` CLI only until configured |
+| GitHub reads | MCP or `gh`; mutations via `gh` only (see [github-discovery.md](../github-discovery.md)) |

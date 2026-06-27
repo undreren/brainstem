@@ -1,6 +1,6 @@
 # Delivery
 
-GitHub-backed implementation rituals for **brainstem** — one issue, one branch, one PR. Issues and pull requests are managed via **`gh` CLI** today; GitHub MCP will be wired later.
+GitHub-backed implementation rituals for **brainstem** — one issue, one branch, one PR. **GitHub MCP** (see [`.cursor/mcp.json`](../.cursor/mcp.json)) for reads; **`gh` CLI** for mutating issue/PR commands in playbooks.
 
 **Rules:** Mutating `gh` commands (issue edit, PR create, close) require the user in the loop unless they explicitly invoked a delivery playbook. Optional session cache: `.github-cache/` (gitignored). Conventions: [github-discovery.md](github-discovery.md).
 
