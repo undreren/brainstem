@@ -1,15 +1,57 @@
 # GitHub delivery discovery
 
-Conventions for **`delivery/.playbooks/`** on **brainstem** (`undreren/brainstem`). GitHub MCP is **not** wired yet — use **`gh` CLI** only.
+Conventions for **`delivery/.playbooks/`** on **brainstem** (`undreren/brainstem`). GitHub reads may use **GitHub MCP**; mutating commands still go through **`gh` CLI** unless a delivery playbook says otherwise.
 
 ## Prerequisites
 
 | Tool | Check |
 |------|-------|
 | GitHub CLI | `gh auth status` |
+| GitHub MCP | Settings → MCP → **github** shows green dot (see below) |
 | Repo context | `gh repo view` from repo root |
-| Base branch | `main` |
+| Base branch | `dev` |
 | Rust | `cd src && cargo test` (see [architecture/TESTING.md](../architecture/TESTING.md)) |
+
+## GitHub MCP
+
+Project config: [`.cursor/mcp.json`](../.cursor/mcp.json) (remote server, token from env).
+
+### Token
+
+Create a **fine-grained** PAT at [github.com/settings/personal-access-tokens/new](https://github.com/settings/personal-access-tokens/new):
+
+| Field | Value |
+|-------|-------|
+| Resource owner | Your user or org |
+| Repository access | **Only select repositories** → `undreren/brainstem` |
+| Issues | Read and write |
+| Pull requests | Read and write |
+| Contents | Read-only |
+| Metadata | Read-only (required) |
+
+Export it in your shell (add to `~/.zshrc` to persist):
+
+```bash
+export GITHUB_BRAINSTEM_TOKEN="github_pat_…"
+```
+
+Restart Cursor after setting the variable. MCP does **not** reuse `gh auth login` — you need `GITHUB_BRAINSTEM_TOKEN` (or paste the PAT into `~/.cursor/mcp.json` locally; do not commit tokens).
+
+Classic PAT alternative: [github.com/settings/tokens/new](https://github.com/settings/tokens/new) with **`repo`** scope (broader than fine-grained).
+
+### Verify
+
+1. Cursor Settings → Tools & MCP → **github** → green dot
+2. In chat: “List open issues on undreren/brainstem”
+
+### MCP vs `gh`
+
+| Use | Tool |
+|-----|------|
+| Read issues, PRs, comments, repo context | GitHub MCP |
+| Create/edit issues, labels, PRs, close issues | **`gh` CLI** (playbooks spell out commands) |
+
+Mutating `gh` commands still require the user in the loop unless they explicitly invoked a delivery playbook.
 
 ## Issue conventions
 
@@ -55,7 +97,7 @@ Use for multi-step refine/edit sessions; beast-mode may call `gh issue view` dir
 | Branch | `kba/issue<n>-<short-slug>` (kebab, ≤4 words from title) |
 | Title | `<title> (#<n>)` |
 | Body | Summary, test plan, `Closes #<n>` |
-| Base | `main` |
+| Base | `dev` |
 | Scope | **One issue per PR** — no bundling |
 
 ## CI loop (beast-mode step 6)
@@ -86,7 +128,7 @@ gh issue view <n> --json number,title,body,labels,state,url
 gh issue edit <n> --add-label "in-progress"
 gh issue edit <n> --remove-label "in-progress"
 
-gh pr create --base main --head kba/issue<n>-<slug> \
+gh pr create --base dev --head kba/issue<n>-<slug> \
   --title "<title> (#<n>)" \
   --body "$(cat <<'EOF'
 ## Summary
@@ -116,8 +158,11 @@ gh issue view <n> --json title,body
 
 Read `Blocked by`, `Depends on`, task lists, or GitHub issue links in the body. Do not parallelize unresolved blockers within the same batch.
 
+## Parallel batch: stay on latest `dev`
+
+When multiple issues run in parallel ([beast-master](.playbooks/beast-master.mdc)) and one PR merges to `dev`, remaining in-flight branches must merge `origin/dev` before continuing. See beast-master § Sync in-flight worktrees.
+
 ## Out of scope
 
-- GitHub MCP server setup
 - GitHub Projects v2 column automation
 - Live Ollama in CI (`BRAIN_LIVE_OLLAMA=1` is manual only)
