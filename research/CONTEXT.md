@@ -13,6 +13,7 @@ research/
 ├── PATTERNS.md
 ├── PARSER-PATTERNS.md
 ├── MEMORY-PATTERNS.md
+├── language_specs/
 ├── whitepapers/
 ├── repos/
 └── tools/
@@ -32,6 +33,7 @@ research/
 
 | Title | Path | Role |
 |-------|------|------|
+| Language specs | [language_specs/](language_specs/CONTEXT.md) | Formal DSL specifications — Starlark, HCL, CUE, CEL, Rego, Jsonnet; spec-writing patterns for BrainScript. |
 | Tools | [tools/](tools/CONTEXT.md) | Popular third-party Rust dev tools (Miri, bacon, deny, …). |
 
 ## Repos

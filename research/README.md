@@ -82,7 +82,22 @@ Read when implementing `brain-script` (lexer, AST, privileges, BrainIR).
 
 ---
 
-## 5. Dev tooling
+## 5. DSL language specifications
+
+Read when designing BrainScript surface syntax and writing a formal language spec. Index: [language_specs/CONTEXT.md](language_specs/CONTEXT.md).
+
+| # | Document | Summary |
+|---|----------|---------|
+| 32 | [language_specs/cel.md](language_specs/cel.md) | Expression-only DSL: grammar + precedence table, protobuf AST, gradual typing. **Smallest spec to copy.** |
+| 33 | [language_specs/starlark.md](language_specs/starlark.md) | Embedded config DSL: prose-first spec, host builtins, grammar appendix. |
+| 34 | [language_specs/hcl.md](language_specs/hcl.md) | Layered spec: syntax-agnostic model + structural/expression/template sub-languages. |
+| 35 | [language_specs/cue.md](language_specs/cue.md) | Constraint language: Go-style EBNF, lattice semantics, unification. |
+| 36 | [language_specs/rego.md](language_specs/rego.md) | Declarative policy over JSON: Datalog-style rules, docs-as-spec. |
+| 37 | [language_specs/jsonnet.md](language_specs/jsonnet.md) | Functional JSON: operational semantics, object inheritance (`+`). |
+
+---
+
+## 6. Dev tooling
 
 Read when setting up Mac Studio workflow and CI. Index: [tools/CONTEXT.md](tools/CONTEXT.md).
 
@@ -136,7 +151,7 @@ Read when setting up Mac Studio workflow and CI. Index: [tools/CONTEXT.md](tools
 
 ---
 
-## 6. Agent navigation (ICM)
+## 7. Agent navigation (ICM)
 
 | Document | Summary |
 |----------|---------|
