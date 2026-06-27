@@ -66,7 +66,7 @@ engine.register_fn("fetch", |url: &str| -> String { ... });
 
 ---
 
-## brain-cli mapping
+## brainstem mapping
 
 | Rhai | BrainScript |
 |------|-------------|

@@ -1,6 +1,6 @@
 # Architecture
 
-Proposed **brain-cli** implementation architecture — workspace layout under [`src/`](../src/CONTEXT.md), crate boundaries, dependencies, C4 model, and formal testing methodology. Synthesized from [design/HANDOVER.md](../design/HANDOVER.md), [research/](../research/CONTEXT.md), and ICM harness testing conventions (June 2026).
+Proposed **brainstem** implementation architecture — workspace layout under [`src/`](../src/CONTEXT.md), crate boundaries, dependencies, C4 model, and formal testing methodology. Synthesized from [design/HANDOVER.md](../design/HANDOVER.md), [research/](../research/CONTEXT.md), and ICM harness testing conventions (June 2026).
 
 **Rules:** Treat documents here as the implementation blueprint. When crate boundaries or test layers change, update these files in the same task. Canonical product spec remains `design/HANDOVER.md`; this area is the **how to build it** view.
 

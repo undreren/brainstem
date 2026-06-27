@@ -1,6 +1,6 @@
 # Research
 
-Comparative study of high-profile Rust CLI/daemon projects, Rust harness frameworks, and Rust parsers/interpreters. Written to inform **brain-cli** bootstrap decisions (see [design/HANDOVER.md](../design/HANDOVER.md)).
+Comparative study of high-profile Rust CLI/daemon projects, Rust harness frameworks, and Rust parsers/interpreters. Written to inform **brainstem** bootstrap decisions (see [design/HANDOVER.md](../design/HANDOVER.md)).
 
 Research snapshot: **June 2026**. Every listed repo had merges within roughly the last three months at time of writing.
 
@@ -25,7 +25,7 @@ research/
 | [README.md](README.md) | **Human index** — reading order and summaries for all research docs. |
 | [PATTERNS.md](PATTERNS.md) | Cross-project patterns for CLI/daemon architecture. |
 | [PARSER-PATTERNS.md](PARSER-PATTERNS.md) | Cross-project patterns for parsers, interpreters, BrainScript compile pipeline. |
-| [MEMORY-PATTERNS.md](MEMORY-PATTERNS.md) | Agent long-term memory: theory, RAG, platforms, Rust crates, brain-cli roadmap. |
+| [MEMORY-PATTERNS.md](MEMORY-PATTERNS.md) | Agent long-term memory: theory, RAG, platforms, Rust crates, brainstem roadmap. |
 | [whitepapers/](whitepapers/) | arXiv PDFs on agent memory + summaries: `memgpt`, `zep-graphiti`, `mem0`, `cognee-kg-llm`. |
 
 ## Areas
@@ -40,7 +40,7 @@ CLI / daemon projects (10):
 
 | Title | Path | Role |
 |-------|------|------|
-| Atuin | [repos/atuin.md](repos/atuin.md) | Shell history — **closest analog** to brain-cli (gRPC daemon + thin CLI). |
+| Atuin | [repos/atuin.md](repos/atuin.md) | Shell history — **closest analog** to brainstem (gRPC daemon + thin CLI). |
 | Moltis | [repos/moltis.md](repos/moltis.md) | Personal agent server — large modular workspace, gateway architecture. |
 | OpenFang | [repos/openfang.md](repos/openfang.md) | Agent OS — kernel/runtime/api split, single binary distribution. |
 | Crabtalk | [repos/crabtalk.md](repos/crabtalk.md) | Agent daemon — explicit layering RFCs, protobuf over UDS. |

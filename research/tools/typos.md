@@ -22,7 +22,7 @@ Config: `_typos.toml` for allowed words (`braind`, `Ollama`, `BrainScript`).
 
 ---
 
-## brain-cli relevance
+## brainstem relevance
 
 ICM repo has lots of prose (`CONTEXT.md`, HANDOVER, research). Typos catches embarrassment before readers do.
 

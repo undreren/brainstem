@@ -61,7 +61,7 @@ crates/
 
 ---
 
-## brain-cli mapping
+## brainstem mapping
 
 | Ruff | BrainScript |
 |------|-------------|

@@ -58,7 +58,7 @@ Strict workspace lints; heavy CI (WPT tests).
 
 ---
 
-## brain-cli mapping
+## brainstem mapping
 
 | Boa | BrainScript |
 |-----|-------------|

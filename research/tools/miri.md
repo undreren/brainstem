@@ -47,7 +47,7 @@ Cross-target interpretation works (e.g. Linux target on macOS host).
 
 ---
 
-## brain-cli relevance
+## brainstem relevance
 
 | Use | When |
 |-----|------|

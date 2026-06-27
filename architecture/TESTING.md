@@ -1,6 +1,6 @@
 # Testing methodology
 
-Concrete, implementable test strategy for brain-cli. Synthesizes [design/HANDOVER.md](../design/HANDOVER.md) §10, [research/tools/TOOL-PATTERNS.md](../research/tools/TOOL-PATTERNS.md), and ICM harness conventions (`icm-agent/dev/testing.md`, June 2026 conversations on use-case trees, golden fixtures, and WireMock LLMs).
+Concrete, implementable test strategy for brainstem. Synthesizes [design/HANDOVER.md](../design/HANDOVER.md) §10, [research/tools/TOOL-PATTERNS.md](../research/tools/TOOL-PATTERNS.md), and ICM harness conventions (`icm-agent/dev/testing.md`, June 2026 conversations on use-case trees, golden fixtures, and WireMock LLMs).
 
 **Goal:** CI is fast and deterministic; LLM quality is validated on-demand with **temperature 0** goldens; agent flows are tested as **continuation trees** without shared mutable fixtures.
 

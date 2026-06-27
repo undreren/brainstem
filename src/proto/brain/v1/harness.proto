@@ -3,7 +3,7 @@ syntax = "proto3";
 package brain.v1;
 
 // Brain harness gRPC API — v1
-// Source of truth for brain-cli ↔ braind communication.
+// Source of truth for brainstem ↔ braind communication.
 // See design/HANDOVER.md for semantics.
 
 option java_multiple_files = true;

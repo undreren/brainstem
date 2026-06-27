@@ -82,7 +82,7 @@ Plus ~45 integration crates (telegram, discord, voice, …).
 
 ---
 
-## Lessons for brain-cli
+## Lessons for brainstem
 
 ### Take
 
@@ -94,16 +94,16 @@ Plus ~45 integration crates (telegram, discord, voice, …).
 ### Avoid in v1
 
 - 59 crates — you'll drown. Start with 4–6.
-- Every chat channel as its own crate — brain-cli is local CLI first.
+- Every chat channel as its own crate — brainstem is local CLI first.
 - GraphQL + HTTP + WS + gRPC all at once — pick gRPC per handover.
 
 ---
 
-## brain-cli mapping
+## brainstem mapping
 
 Moltis is the "everything bagel" reference. Use it to see **which crates you'll eventually need**, not which to build on day one.
 
-| Moltis (eventually) | brain-cli v1 |
+| Moltis (eventually) | brainstem v1 |
 |---------------------|--------------|
 | `moltis-agents` + `moltis-chat` | `brain-core` agent loop |
 | `moltis-providers` | Ollama provider trait |

@@ -1,6 +1,6 @@
 # Rust tooling research
 
-Popular **third-party** Rust dev tools — outside the default `rustup` bundle (`rustc`, `cargo`, `rustfmt`, `clippy`, `rustdoc`). Written for **brain-cli** workflow and CI planning.
+Popular **third-party** Rust dev tools — outside the default `rustup` bundle (`rustc`, `cargo`, `rustfmt`, `clippy`, `rustdoc`). Written for **brainstem** workflow and CI planning.
 
 **Snapshot:** June 2026. Tools listed had releases or merges within roughly the last few months unless noted as slow-burn (e.g. loom).
 
@@ -17,7 +17,7 @@ research/tools/
 
 | Path | Description |
 |------|-------------|
-| [TOOL-PATTERNS.md](TOOL-PATTERNS.md) | How tools compose; recommended stack for brain-cli. |
+| [TOOL-PATTERNS.md](TOOL-PATTERNS.md) | How tools compose; recommended stack for brainstem. |
 
 ## Tools by category
 

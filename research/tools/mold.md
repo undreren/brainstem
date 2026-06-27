@@ -32,7 +32,7 @@ macOS: **sold** (mold port) or stick to default lld — mold's headline wins are
 
 ---
 
-## brain-cli relevance
+## brainstem relevance
 
 Low priority at bootstrap (small workspace). Add when `braind` link exceeds ~10s on Linux CI.
 

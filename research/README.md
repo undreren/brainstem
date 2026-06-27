@@ -1,6 +1,6 @@
-# brain-cli research index
+# brainstem research index
 
-Comparative research for bootstrapping **brain-cli** — daemon + CLI, BrainScript compiler, and dev workflow. Snapshot: June 2026.
+Comparative research for bootstrapping **brainstem** — daemon + CLI, BrainScript compiler, and dev workflow. Snapshot: June 2026.
 
 Read top-to-bottom within each section. Skip sections until they’re relevant.
 
@@ -12,10 +12,10 @@ Read top-to-bottom within each section. Skip sections until they’re relevant.
 
 | # | Document | Summary |
 |---|----------|---------|
-| 1 | [PATTERNS.md](PATTERNS.md) | Cross-cutting patterns from 10 Rust CLI/daemon projects: workspace layout, gRPC vs HTTP, tokio, SQLite, clap, tracing, release. Ends with **prioritized recommendations for brain-cli**. |
+| 1 | [PATTERNS.md](PATTERNS.md) | Cross-cutting patterns from 10 Rust CLI/daemon projects: workspace layout, gRPC vs HTTP, tokio, SQLite, clap, tracing, release. Ends with **prioritized recommendations for brainstem**. |
 | 2 | [PARSER-PATTERNS.md](PARSER-PATTERNS.md) | Parser/interpreter patterns for the `.bs → AST → BrainIR → VM` pipeline: combinator vs hand-rolled, host integration, miette, testing. **Recommended crate choices for v1.** |
 | 3 | [tools/TOOL-PATTERNS.md](tools/TOOL-PATTERNS.md) | How third-party Rust tools compose (bacon, miri, deny, nextest, sccache). **Phased tool stack** for local dev and CI. |
-| 4 | [MEMORY-PATTERNS.md](MEMORY-PATTERNS.md) | Long-term agent memory: taxonomy, RAG/hybrid retrieval, Mem0/Zep/Letta/LangMem/Cognee, Rust crates (sqlite-vec, rig, fastembed), nexo-rs/harness-rs patterns. **Prioritized memory roadmap for brain-cli.** |
+| 4 | [MEMORY-PATTERNS.md](MEMORY-PATTERNS.md) | Long-term agent memory: taxonomy, RAG/hybrid retrieval, Mem0/Zep/Letta/LangMem/Cognee, Rust crates (sqlite-vec, rig, fastembed), nexo-rs/harness-rs patterns. **Prioritized memory roadmap for brainstem.** |
 
 ### Whitepapers (agent memory)
 
@@ -34,7 +34,7 @@ Read after §1 if you’re deciding `brain` / `braind` / crate split.
 
 | # | Document | Summary |
 |---|----------|---------|
-| 4 | [repos/atuin.md](repos/atuin.md) | **Closest analog:** gRPC daemon + thin CLI, Unix socket, component/event-bus daemon, SQLite. The model brain-cli handover already chose. |
+| 4 | [repos/atuin.md](repos/atuin.md) | **Closest analog:** gRPC daemon + thin CLI, Unix socket, component/event-bus daemon, SQLite. The model brainstem handover already chose. |
 | 5 | [repos/crabtalk.md](repos/crabtalk.md) | Agent daemon with explicit **layer boundaries** (core / runtime / transport / CLI). Best “where does this feature go?” table. |
 | 6 | [repos/openfang.md](repos/openfang.md) | Large-scale agent OS: kernel / runtime / api / memory split, single binary, MCP, WASM. Aspirational + cautionary scope. |
 | 7 | [repos/moltis.md](repos/moltis.md) | 59-crate personal agent server — gateway, providers, tools, channels. Feature explosion reference; don’t copy crate count on day one. |
@@ -43,7 +43,7 @@ Read after §1 if you’re deciding `brain` / `braind` / crate split.
 | 10 | [repos/rust-analyzer.md](repos/rust-analyzer.md) | Long-lived server, thin binary, fat libs, `xtask` — same “state outlives clients” model as `braind`. |
 | 11 | [repos/ripgrep.md](repos/ripgrep.md) | CLI craft without a daemon: thin main, library-first, fast startup, exit codes. For `brain` UX polish. |
 | 12 | [repos/starship.md](repos/starship.md) | Single-crate CLI, config schema, completions — opposite of daemon (process-per-invocation). |
-| 13 | [repos/helix.md](repos/helix.md) | `helix-core` boundary: keep core free of TUI/wire deps. Maps to `brain-core` vs `brain-cli`. |
+| 13 | [repos/helix.md](repos/helix.md) | `helix-core` boundary: keep core free of TUI/wire deps. Maps to `brain-core` vs `brainstem`. |
 
 ---
 

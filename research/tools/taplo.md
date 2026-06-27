@@ -23,7 +23,7 @@ Editor extension provides TOML LSP (schema validation for Cargo).
 
 ---
 
-## brain-cli relevance
+## brainstem relevance
 
 Workspace will have multiple `Cargo.toml`, `.config/nextest.toml`, `deny.toml`, maybe `bacon.toml`.
 

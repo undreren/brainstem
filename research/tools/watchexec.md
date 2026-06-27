@@ -32,7 +32,7 @@ Absorbed **cargo-watch** maintainership — recommended general-purpose watcher.
 
 ---
 
-## brain-cli relevance
+## brainstem relevance
 
 Use when bacon isn't enough:
 

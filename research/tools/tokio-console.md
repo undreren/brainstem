@@ -39,7 +39,7 @@ tokio-console
 
 ---
 
-## brain-cli relevance
+## brainstem relevance
 
 **High value when `braind` async bugs appear:**
 

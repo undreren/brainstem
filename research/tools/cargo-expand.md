@@ -22,7 +22,7 @@ Shows what `#[derive(...)]`, `tonic::include_proto!`, `clap::Parser` actually ex
 
 ---
 
-## brain-cli relevance
+## brainstem relevance
 
 When you add:
 

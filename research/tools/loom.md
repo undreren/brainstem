@@ -36,7 +36,7 @@ Tokio uses loom internally to validate primitives.
 
 ---
 
-## brain-cli relevance
+## brainstem relevance
 
 **Only if** `braind` session store uses custom lock-free structures.
 

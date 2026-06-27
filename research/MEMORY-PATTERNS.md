@@ -1,14 +1,14 @@
 # Agent long-term memory — patterns, tools, and Rust stack
 
-Synthesis for **brain-cli** memory design. Complements [PATTERNS.md](PATTERNS.md) §5 (SQLite persistence) and harness repo notes ([harness-rs](repos/harness-rs.md), [openfang](repos/openfang.md), [moltis](repos/moltis.md)).
+Synthesis for **brainstem** memory design. Complements [PATTERNS.md](PATTERNS.md) §5 (SQLite persistence) and harness repo notes ([harness-rs](repos/harness-rs.md), [openfang](repos/openfang.md), [moltis](repos/moltis.md)).
 
 **Snapshot:** June 2026.
 
 ---
 
-## 1. Why this matters for brain-cli
+## 1. Why this matters for brainstem
 
-Agents without memory are stateless function calls. brain-cli already has:
+Agents without memory are stateless function calls. brainstem already has:
 
 - **Session state** in `braind` (vars, runs) — short-term / working memory
 - **ICM** (`CONTEXT.md`, playbooks) — declarative procedural memory for *assistants*
@@ -22,7 +22,7 @@ What's missing is a **durable, retrievable cross-session layer**: facts distille
 
 Standard across MemGPT/Letta, LangMem, Mem0, Zep, Cognee surveys ([Zylos 2026](https://zylos.ai/research/2026-04-05-ai-agent-memory-architectures-persistent-knowledge/), [Paperclipped 2026](https://www.paperclipped.de/en/blog/ai-agent-memory-knowledge-graph/)):
 
-| Type | Stores | Retrieval | brain-cli analog |
+| Type | Stores | Retrieval | brainstem analog |
 |------|--------|-----------|------------------|
 | **Working** | Current turn buffer, tool I/O, active vars | Always in context | BrainScript run state, gRPC session |
 | **Episodic** | Ordered events — messages, tool traces, timestamps | Temporal / recency / keyword | Session logs, `--record` JSONL traces |
@@ -56,7 +56,7 @@ Standard across MemGPT/Letta, LangMem, Mem0, Zep, Cognee surveys ([Zylos 2026](h
 | **Background consolidation** | Async worker | Amortized | LangMem managers, Cognee `memify` |
 | **Human / file declarative** | User | Zero runtime | ICM, CLAUDE.md, skills |
 
-**brain-cli sweet spot for v1:** end-of-run synthesis into atomic facts (harness-rs pattern) + optional FTS/vector recall. Defer always-on graph extraction.
+**brainstem sweet spot for v1:** end-of-run synthesis into atomic facts (harness-rs pattern) + optional FTS/vector recall. Defer always-on graph extraction.
 
 ### Atomic facts pattern (harness-rs)
 
@@ -111,13 +111,13 @@ Stale facts are the #1 production bug. Solutions:
 - **TTL + version tags** — simpler; re-synth overwrites with newer timestamp
 - **Never delete, supersede** — keep audit trail, filter retrieval to `valid_now`
 
-For brain-cli v1: timestamp + optional supersession key beats building Graphiti.
+For brainstem v1: timestamp + optional supersession key beats building Graphiti.
 
 ---
 
 ## 5. Storage backends — decision matrix
 
-| Backend | Ops burden | Scale | Hybrid | brain-cli fit |
+| Backend | Ops burden | Scale | Hybrid | brainstem fit |
 |---------|------------|-------|--------|---------------|
 | **JSONL file** | None | Small | Keyword only (grep) | Dev / single-user v0 |
 | **SQLite + FTS5** | None | ~100k rows | Keyword | **Default** — matches handover |
@@ -223,7 +223,7 @@ vector:
 |-------|------|-------|
 | **[fastembed](https://crates.io/crates/fastembed)** | Local ONNX embeddings | No API key; models from HF |
 | **[rig-fastembed](https://crates.io/crates/rig-fastembed)** | fastembed → Rig `EmbeddingModel` | See `examples/vector_search_fastembed.rs` |
-| **reqwest** + Ollama `/embeddings` | Remote/local HTTP | nexo-rs pattern; matches brain-cli Ollama plan |
+| **reqwest** + Ollama `/embeddings` | Remote/local HTTP | nexo-rs pattern; matches brainstem Ollama plan |
 
 ```toml
 # Minimal local RAG stack
@@ -244,7 +244,7 @@ let embeddings = client.embeddings(&model)?
 
 | Crate / project | Role |
 |-----------------|------|
-| **[sqlite-vec](https://crates.io/crates/sqlite-vec)** | vec0 virtual tables inside SQLite — **best for brain-cli** |
+| **[sqlite-vec](https://crates.io/crates/sqlite-vec)** | vec0 virtual tables inside SQLite — **best for brainstem** |
 | **[qdrant-client](https://crates.io/crates/qdrant-client)** | gRPC/HTTP to Qdrant server |
 | **[lancedb](https://crates.io/crates/lancedb)** | Embedded columnar vectors |
 | **rusqlite / sqlx** | FTS5 + structured memory rows |
@@ -297,7 +297,7 @@ Long sessions need **forgetting** without losing durable facts:
 | **Progressive compaction** | harness-rs `harness-compactor` | Summarize oldest turns, keep recent raw |
 | **Observational memory** | Industry pattern 2025 | Timestamped structured notes vs free-text summary |
 | **Final synthesis on budget** | harness-rs | Force memory extract when token budget exhausted |
-| **ICM declarative trim** | brain-cli | Human curates what stays in CONTEXT.md |
+| **ICM declarative trim** | brainstem | Human curates what stays in CONTEXT.md |
 
 Order of operations for a run nearing context limit:
 
@@ -330,7 +330,7 @@ Until you have app-specific evals, track: **recall@k** on seeded facts, **stalen
 
 ---
 
-## 12. Recommendations for brain-cli
+## 12. Recommendations for brainstem
 
 Prioritized, aligned with [HANDOVER](../design/HANDOVER.md) and existing SQLite plan.
 
@@ -351,7 +351,7 @@ Prioritized, aligned with [HANDOVER](../design/HANDOVER.md) and existing SQLite 
 ### defer
 
 - Knowledge graphs (Graphiti/Cognee) — until relationship queries are a product requirement
-- Managed Mem0/Zep — external service contradicts local-first brain-cli
+- Managed Mem0/Zep — external service contradicts local-first brainstem
 - Qdrant server — until sqlite-vec outgrows single-machine scale
 - LLM-managed paging (Letta-style) — BrainScript control flow is the procedural layer
 
@@ -390,9 +390,9 @@ Feature-gate `vector` so CI/default builds stay lean.
 
 ---
 
-## 14. brain-cli mapping
+## 14. brainstem mapping
 
-| Concern | Reference | brain-cli target |
+| Concern | Reference | brainstem target |
 |---------|-----------|------------------|
 | Trait boundary | harness-rs `Memory` | `brain-core::memory::Memory` |
 | Cheap synthesis | `MemorySynthesizer` | post-run hook in VM / `braind` |

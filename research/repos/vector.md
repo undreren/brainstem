@@ -80,11 +80,11 @@ Not a small workspace — **feature-gated components** and internal libs avoid c
 
 ---
 
-## Lessons for brain-cli
+## Lessons for brainstem
 
 Vector is the reference for **"how to run Rust as a system service"** — not for agent architecture.
 
-| Vector pattern | brain-cli use |
+| Vector pattern | brainstem use |
 |----------------|---------------|
 | validate subcommand | validate `.bs` + config before `braind` start |
 | systemd/launchd units | ship templates in `design/` or `src/packaging/` |
@@ -93,6 +93,6 @@ Vector is the reference for **"how to run Rust as a system service"** — not fo
 
 ---
 
-## brain-cli mapping
+## brainstem mapping
 
 Loose — `braind` is closer to Atuin than Vector. Still read Vector for **daemon ops** when you write launchd plist and graceful shutdown.

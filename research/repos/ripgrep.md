@@ -64,7 +64,7 @@ Binary entry: `crates/core/main.rs` (named `rg`).
 
 ---
 
-## Lessons for brain-cli
+## Lessons for brainstem
 
 ripgrep won't teach you daemons, but it teaches **CLI craft**:
 
@@ -76,13 +76,13 @@ ripgrep won't teach you daemons, but it teaches **CLI craft**:
 | Subcrates for testability | formatters/streaming in lib, not main |
 | Integration test binary | `tests/tests.rs` pattern |
 
-**Note:** brain-cli should use **clap** (ecosystem standard for multi-subcommand tools); ripgrep uses lexopt because `rg` has unusual argv needs.
+**Note:** brainstem should use **clap** (ecosystem standard for multi-subcommand tools); ripgrep uses lexopt because `rg` has unusual argv needs.
 
 ---
 
-## brain-cli mapping
+## brainstem mapping
 
-| ripgrep | brain-cli |
+| ripgrep | brainstem |
 |---------|-----------|
 | `searcher` + `printer` | `brain-core` runtime + CLI formatters |
 | `rg` binary | `brain` binary |

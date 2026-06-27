@@ -71,7 +71,7 @@ Large workspace: `serde`, `miette`-style diagnostics, custom `nu-protocol` value
 
 ---
 
-## brain-cli mapping
+## brainstem mapping
 
 | Nushell | BrainScript |
 |---------|-------------|

@@ -64,7 +64,7 @@ winnow directly on source with span tracking
 
 ---
 
-## brain-cli mapping
+## brainstem mapping
 
 | winnow | BrainScript |
 |--------|-------------|

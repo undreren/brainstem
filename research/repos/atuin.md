@@ -1,6 +1,6 @@
 # Atuin (`atuinsh/atuin`)
 
-**Why you care:** This is the closest production analog to brain-cli's planned architecture — thin CLI, long-lived daemon, gRPC over Unix socket, local SQLite state.
+**Why you care:** This is the closest production analog to brainstem's planned architecture — thin CLI, long-lived daemon, gRPC over Unix socket, local SQLite state.
 
 | | |
 |---|---|
@@ -93,9 +93,9 @@ This is a good mid-term pattern for `braind` when you add sessions + sync + tool
 
 ---
 
-## brain-cli mapping
+## brainstem mapping
 
-| Atuin | brain-cli |
+| Atuin | brainstem |
 |-------|-----------|
 | `atuin` CLI | `brain` CLI |
 | `atuin-daemon` | `braind` |

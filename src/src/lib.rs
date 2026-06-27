@@ -4,7 +4,7 @@
 //!
 //! **Architecture:** see [`design/HANDOVER.md`](../../design/HANDOVER.md).
 //!
-//! Bootstrap crate — will split into workspace crates (`brain-cli`, `braind`, `brain-script`, …)
+//! Bootstrap crate — will split into workspace crates (`brainstem`, `braind`, `brain-script`, …)
 //! per Phase 1 in the handover.
 
 /// Crate version (matches `Cargo.toml`).

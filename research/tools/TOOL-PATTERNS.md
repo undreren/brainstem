@@ -1,6 +1,6 @@
 # Tooling patterns — beyond the Rust toolchain
 
-How popular third-party tools compose. Written for **brain-cli** local dev and CI.
+How popular third-party tools compose. Written for **brainstem** local dev and CI.
 
 ---
 
@@ -11,7 +11,7 @@ edit → fast feedback → test → harden → ship
          bacon/nextest    miri/fuzz    deny/audit    binstall/cross
 ```
 
-| Phase | Tools | brain-cli when |
+| Phase | Tools | brainstem when |
 |-------|-------|----------------|
 | **Edit loop** | bacon, watchexec, just | Once `src/` workspace exists |
 | **Unit/integration** | nextest, insta, proptest | Parser + `braind` gRPC tests |
@@ -24,7 +24,7 @@ edit → fast feedback → test → harden → ship
 
 ---
 
-## 2. Recommended brain-cli stack (phased)
+## 2. Recommended brainstem stack (phased)
 
 ### Day one (workspace bootstrap)
 
@@ -107,7 +107,7 @@ All tools in this folder are **legitimately used** in production Rust — none a
 ## 6. Example `justfile` sketch
 
 ```just
-# brain-cli development recipes
+# brainstem development recipes
 
 default:
     just check

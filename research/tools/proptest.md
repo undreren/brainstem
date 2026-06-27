@@ -42,7 +42,7 @@ Use **both** on `brain-script`.
 
 ---
 
-## brain-cli relevance
+## brainstem relevance
 
 Properties worth testing:
 

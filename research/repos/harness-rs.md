@@ -61,14 +61,14 @@ Supports `--memory`, `--record`, `HARNESS_*` env vars in examples.
 
 ## Architecture ideas
 
-1. **Blueprint** — mix deterministic steps + LLM steps with retry/fallback. brain-cli has BrainScript control flow instead.
+1. **Blueprint** — mix deterministic steps + LLM steps with retry/fallback. brainstem has BrainScript control flow instead.
 2. **Open `Memory` trait** — `FileMemory` JSONL + `MemorySynthesizer` (cheap model distillation).
 3. **Permissions on tool patches** — e.g. gate `RunCommand`.
 4. **Optional daemon** — not required for all deployments.
 
 ---
 
-## Lessons for brain-cli
+## Lessons for brainstem
 
 ### Take
 
@@ -79,16 +79,16 @@ Supports `--memory`, `--record`, `HARNESS_*` env vars in examples.
 ### Differentiate
 
 - BrainScript replaces blueprint YAML + markdown skills.
-- gRPC daemon is core to brain-cli, optional here.
-- harness-rs targets coding agents; brain-cli targets BrainScript + ICM.
+- gRPC daemon is core to brainstem, optional here.
+- harness-rs targets coding agents; brainstem targets BrainScript + ICM.
 
 ---
 
-## brain-cli mapping
+## brainstem mapping
 
 Use harness-rs as a **checklist of harness concerns** to implement over time:
 
-| harness-rs | brain-cli phase |
+| harness-rs | brainstem phase |
 |------------|-----------------|
 | `harness-loop` | BrainScript VM loop |
 | `harness-permissions` | compile-time privilege checks |

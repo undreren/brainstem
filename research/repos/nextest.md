@@ -1,6 +1,6 @@
 # cargo-nextest (`nextest-rs/nextest`)
 
-**Why you care:** Industry-standard **Rust test runner** — subprocess isolation, parallel integration tests, config file conventions. Atuin uses it; brain-cli should too for `braind` integration tests.
+**Why you care:** Industry-standard **Rust test runner** — subprocess isolation, parallel integration tests, config file conventions. Atuin uses it; brainstem should too for `braind` integration tests.
 
 | | |
 |---|---|
@@ -58,7 +58,7 @@ slow-timeout = "60s"
 
 ---
 
-## Lessons for brain-cli
+## Lessons for brainstem
 
 1. **Use nextest for integration tests** that talk to `braind` over gRPC — avoid test pollution in shared daemon state.
 2. **Separate profiles** — `ci` vs `local` (local may start `braind` fixture).
@@ -66,9 +66,9 @@ slow-timeout = "60s"
 
 ---
 
-## brain-cli mapping
+## brainstem mapping
 
-| nextest | brain-cli |
+| nextest | brainstem |
 |---------|-----------|
 | Test runner | CI for `src/` workspace |
 | Integration profile | spawn `braind` fixture per test suite |

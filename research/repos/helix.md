@@ -53,20 +53,20 @@ Single process (no separate daemon). **LSP clients** spawn `rust-analyzer` etc. 
 
 ---
 
-## Lessons for brain-cli
+## Lessons for brainstem
 
 1. **`helix-core` boundary** — map to `brain-core` (no CLI, no tonic).
 2. **Separate wire protocol crate** — `helix-lsp` ↔ `brain-proto`.
-3. **Runtime assets directory** — queries/themes; brain-cli has `brainscript/` examples.
+3. **Runtime assets directory** — queries/themes; brainstem has `brainscript/` examples.
 4. **Book + docs/** for contributor onboarding.
 
 Not a daemon reference — an **application layering** reference.
 
 ---
 
-## brain-cli mapping
+## brainstem mapping
 
-| Helix | brain-cli |
+| Helix | brainstem |
 |-------|-----------|
 | `helix-core` | `brain-core` |
 | `helix-term` | `brain` CLI + future TUI |

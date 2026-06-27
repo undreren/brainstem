@@ -61,7 +61,7 @@ Downstream: `tree-sitter-rust`, `tree-sitter-python`, etc. as separate grammar r
 
 ---
 
-## brain-cli mapping
+## brainstem mapping
 
 | tree-sitter | BrainScript |
 |-------------|-------------|

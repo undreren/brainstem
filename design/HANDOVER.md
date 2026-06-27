@@ -1,10 +1,11 @@
-# Brain CLI & Harness — Complete Handover
+# Brainstem — handover
 
 **Status:** Design / bootstrap (June 2026)  
-**Repo:** `~/Projects/brain-cli`  
+**Repo:** `~/Projects/brainstem` (clone path; may still be `brain-cli` on disk until renamed)  
+**Binaries:** `brain` (CLI) · `braind` (daemon)  
 **Owner context:** Kasper — Mac Studio (32-core, 96 GB unified) arriving end of next month; local MLX/Ollama stack; Cursor/Co for quality work; BrainScript as the agent programming language.
 
-**Purpose:** Canonical architecture, API, and implementation plan for a **Rust-native agent harness** with a **thin CLI**, **gRPC daemon runtime**, **BrainScript** execution, and **ICM** integration. This document is the single handover for any agent or human continuing the work.
+**Purpose:** Canonical architecture, API, and implementation plan for **brainstem** — a Rust-native agent harness with a **thin CLI** (`brain`), **gRPC daemon** (`braind`), **BrainScript** execution, and **ICM** integration. This document is the single handover for any agent or human continuing the work.
 
 **Lineage:**
 
@@ -19,7 +20,7 @@
 
 ## 1. Vision (one paragraph)
 
-**Agents should program themselves in BrainScript (`.bs`), not markdown plans.** Ad-hoc requests either match an existing skill or synthesize new BrainScript that the harness can **compile, privilege-check, and run**. Humans tighten generated plans with `brain prompt … --emit-plan --no-execute`, commit `.bs` files, and promote one-offs to named skills. Cognition is a **typed control-flow primitive** (`choose`, `reasoning`, `escalate`, `with`), not prompt soup. Over time, ICM playbooks and procedural docs in assistant repos are replaced by BrainScript agents checked into those repos or loaded from `brain-cli`.
+**Agents should program themselves in BrainScript (`.bs`), not markdown plans.** Ad-hoc requests either match an existing skill or synthesize new BrainScript that the harness can **compile, privilege-check, and run**. Humans tighten generated plans with `brain prompt … --emit-plan --no-execute`, commit `.bs` files, and promote one-offs to named skills. Cognition is a **typed control-flow primitive** (`choose`, `reasoning`, `escalate`, `with`), not prompt soup. Over time, ICM playbooks and procedural docs in assistant repos are replaced by BrainScript agents checked into those repos or loaded from `brainstem`.
 
 ---
 
@@ -66,7 +67,7 @@
 Current bootstrap: single crate `brain_core` in `src/` (code root). **Repo root is ICM-only** — no `Cargo.toml` at root. Migrate to workspace before Phase 1 ships:
 
 ```text
-brain-cli/                     # ICM root — design, brainscript, navigation
+brainstem/                     # ICM root — design, brainscript, navigation
 ├── design/                    # this document
 ├── brainscript/               # language spec + examples
 └── src/                       # ALL code artifacts
@@ -74,7 +75,7 @@ brain-cli/                     # ICM root — design, brainscript, navigation
     ├── src/lib.rs             # bootstrap crate entry
     ├── proto/brain/v1/        # source .proto files
     └── crates/                # (future)
-        ├── brain-cli/         # clap CLI binary (`brain`)
+        ├── brainstem/         # clap CLI crate; binary `brain`
         ├── braind/            # daemon binary (`braind`)
         ├── brain-core/        # runtime: sessions, vars, frames, escalation
         ├── brain-proto/       # prost/tonic generated + hand-written helpers
@@ -89,7 +90,7 @@ brain-cli/                     # ICM root — design, brainscript, navigation
 
 | Layer | Owns | Must not own |
 |-------|------|----------------|
-| **brain-cli** | Args, config files, TTY UX, gRPC client, output formatting | LLM calls, tool execution |
+| **brainstem** | Args, config files, TTY UX, gRPC client, output formatting | LLM calls, tool execution |
 | **braind** | gRPC server, session lifecycle, config hot-reload | Heavy parsing (delegates to brain-script) |
 | **brain-core** | VM, var store, frame stack, escalation, tool router | Transport |
 | **brain-script** | Parse, typecheck, emit IR, `--emit-plan` synthesis schema | HTTP to Ollama |
@@ -404,7 +405,7 @@ Port concepts from `agent-funsies/harness.sh`:
 
 ### 9.1 Relationship
 
-ICM repos (`AGENTS.md`, `CONTEXT.md`, `.playbooks/`) remain navigable by humans and cloud agents. **brain-cli** adds:
+ICM repos (`AGENTS.md`, `CONTEXT.md`, `.playbooks/`) remain navigable by humans and cloud agents. **brainstem** adds:
 
 1. **Index compiler** (`brain-icm`): parse CONTEXT.md → routing JSON (see icm-agent handover §4.2).
 2. **Router agent** (BrainScript): `pick_area` / `pick_playbook` → migrate to `choose` + scored routing.

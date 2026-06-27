@@ -32,7 +32,7 @@ Generates `fuzz/` workspace with harness calling your parser with random bytes.
 
 ---
 
-## brain-cli relevance
+## brainstem relevance
 
 High value for **`brain-script` lexer/parser**:
 

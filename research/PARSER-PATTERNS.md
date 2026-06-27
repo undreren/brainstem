@@ -12,7 +12,7 @@ Synthesis from embedded interpreters, full language implementations, and parser 
 
 ## 1. Two buckets
 
-| Bucket | Examples | brain-cli use |
+| Bucket | Examples | brainstem use |
 |--------|----------|---------------|
 | **Embedded interpreters** | Rhai, Rune, Starlark, CEL | VM design, host function bridge, sandboxing |
 | **Parser libraries** | winnow, chumsky, pest, lalrpop | Build `brain-script` lexer/parser |
@@ -142,7 +142,7 @@ Optional split later: `brain-ir` crate if IR types grow (Rune has `rune-core`, `
 
 ---
 
-## Recommendations for brain-cli
+## Recommendations for brainstem
 
 ### v1 parser (Phase 0–1)
 

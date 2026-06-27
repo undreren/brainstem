@@ -35,6 +35,6 @@ Keep audit if you want the lightest possible gate; switch to deny when policy gr
 
 ---
 
-## brain-cli relevance
+## brainstem relevance
 
 Low urgency while workspace is std + a few deps; add to CI before first external contributor or binary release.

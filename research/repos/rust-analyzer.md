@@ -72,7 +72,7 @@ Grouped by layer:
 
 ---
 
-## Lessons for brain-cli
+## Lessons for brainstem
 
 ### Take
 
@@ -84,13 +84,13 @@ Grouped by layer:
 ### Different
 
 - LSP not gRPC — but both are "schema-defined RPC over a stream."
-- Incremental salsa DB — overkill for brain-cli v1 unless BrainScript gets incremental compile.
+- Incremental salsa DB — overkill for brainstem v1 unless BrainScript gets incremental compile.
 
 ---
 
-## brain-cli mapping
+## brainstem mapping
 
-| rust-analyzer | brain-cli |
+| rust-analyzer | brainstem |
 |---------------|-----------|
 | LSP server | `braind` gRPC |
 | `ide` API | `brain-core` public API |

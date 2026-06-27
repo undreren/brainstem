@@ -46,7 +46,7 @@ just --list
 
 ---
 
-## brain-cli relevance
+## brainstem relevance
 
 Put `justfile` at repo root or `src/`:
 

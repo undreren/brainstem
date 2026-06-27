@@ -31,7 +31,7 @@ Catches: removed public items, changed signatures, enum variant changes, etc.
 
 ---
 
-## brain-cli relevance
+## brainstem relevance
 
 Relevant when/if you publish crates for third-party BrainScript tooling. Internal workspace-only v1: low priority.
 

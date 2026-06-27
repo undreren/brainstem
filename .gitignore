@@ -21,3 +21,5 @@ src/crates/brain-proto/src/gen/
 
 # Generated plans (local)
 brainscript/generated/
+
+.obsidian/

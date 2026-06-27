@@ -31,7 +31,7 @@ Bootstrapping a Rust dev environment without compiling 15 tools:
 
 ---
 
-## brain-cli relevance
+## brainstem relevance
 
 Use in README / onboarding:
 

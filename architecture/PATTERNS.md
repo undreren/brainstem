@@ -12,7 +12,7 @@ Patterns adopted from research synthesis. **Boundary contract** is adapted from 
 | **1 — Language** | `brain-script` | Parse, diagnose, typecheck, privilege check, lower to IR | LLM, gRPC, tool execution |
 | **2 — Runtime** | `brain-runtime` | Agent loop, compile/run pipelines, gRPC *handler logic* | Bind sockets, spawn processes (delegates to `braind`) |
 | **3 — Adapters** | `brain-ollama`, `brain-icm`, `brain-proto` | Provider/index/transport implementations | Agent policy, privilege rules |
-| **4 — Processes** | `braind`, `brain-cli` | Lifecycle, wiring, UX, I/O initiation | Duplicate business rules |
+| **4 — Processes** | `braind`, `brainstem` | Lifecycle, wiring, UX, I/O initiation | Duplicate business rules |
 
 ### Boundary rules
 
@@ -168,7 +168,7 @@ Validated at load in `brain-config`; `brain doctor` surfaces misconfig.
 
 ## 4. Cross-cutting patterns
 
-| Pattern | Source | brain-cli use |
+| Pattern | Source | brainstem use |
 |---------|--------|---------------|
 | **Library-first** | ripgrep, Helix | `brain-core` testable without bins |
 | **Thin binary** | Atuin, Starship | `main.rs` = clap + client + exit code |
@@ -191,12 +191,12 @@ Validated at load in `brain-config`; `brain doctor` surfaces misconfig.
 | New builtin tool | `brain-core::tool::builtin` |
 | New LLM option | `brain-ollama` + config schema |
 | New gRPC RPC | `proto/` → `brain-runtime::services` → `braind::server` |
-| New CLI subcommand | `brain-cli::commands` only |
+| New CLI subcommand | `brainstem::commands` only |
 | ICM index field | `brain-icm` |
 | Long-term recall | `brain-core::memory` |
 | Test fixture helper | `brain-testkit` |
 
-When unsure: **default to `brain-core` for semantics, `brain-runtime` for orchestration, never `brain-cli`.**
+When unsure: **default to `brain-core` for semantics, `brain-runtime` for orchestration, never `brainstem`.**
 
 ---
 

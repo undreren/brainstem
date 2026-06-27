@@ -28,7 +28,7 @@ cargo hack build --feature-powerset --exclude-features big
 
 ---
 
-## brain-cli relevance
+## brainstem relevance
 
 When `brain-core` grows feature flags (e.g. `ollama`, `icm-index`), run in CI:
 

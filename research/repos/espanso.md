@@ -63,7 +63,7 @@ espanso-*-utils/      # Platform-specific helpers
 | IPC | Custom (espanso-ipc) |
 | Platform | windows crate, mac-utils |
 
-Mostly **synchronous** — no tokio in core engine. Different from brain-cli but valid for CPU-bound local tools.
+Mostly **synchronous** — no tokio in core engine. Different from brainstem but valid for CPU-bound local tools.
 
 ---
 
@@ -75,23 +75,23 @@ Mostly **synchronous** — no tokio in core engine. Different from brain-cli but
 
 ---
 
-## Lessons for brain-cli
+## Lessons for brainstem
 
 ### Take
 
 1. **Dedicated IPC crate** — even if you use tonic, keep wire types isolated (`brain-proto`).
-2. **Split platform concerns** — macOS-first for brain-cli; don't pollute core with OS APIs.
+2. **Split platform concerns** — macOS-first for brainstem; don't pollute core with OS APIs.
 3. **Reload without restart** — daemon handles `SIGHUP` or RPC reload for config/skills.
 
-### Different from brain-cli
+### Different from brainstem
 
 - No LLM, no gRPC, sync engine — but daemon/CLI **separation discipline** still applies.
 
 ---
 
-## brain-cli mapping
+## brainstem mapping
 
-| Espanso | brain-cli |
+| Espanso | brainstem |
 |---------|-----------|
 | `espanso-ipc` | `brain-proto` |
 | `espanso-engine` | `brain-core` VM |

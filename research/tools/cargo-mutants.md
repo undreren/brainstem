@@ -31,7 +31,7 @@ CPU-heavy: each mutant is a full test run. Scope to changed crates in CI.
 
 ---
 
-## brain-cli relevance
+## brainstem relevance
 
 Run periodically on `brain-script` privilege checker — mutants that flip `allow`/`deny` should kill tests.
 

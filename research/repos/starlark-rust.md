@@ -63,7 +63,7 @@ allocative/          # Memory profiling hooks
 
 ---
 
-## brain-cli mapping
+## brainstem mapping
 
 | Starlark | BrainScript |
 |----------|-------------|

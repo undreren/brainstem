@@ -1,6 +1,6 @@
 # Dependencies
 
-Runtime crates, build dependencies, and dev/CI tools for the brain-cli flow. Versions live in `src/Cargo.toml` `[workspace.dependencies]` — this document is the **rationale and inventory**.
+Runtime crates, build dependencies, and dev/CI tools for the brainstem flow. Versions live in `src/Cargo.toml` `[workspace.dependencies]` — this document is the **rationale and inventory**.
 
 **Policy:** `cargo-deny` gate before adding deps; prefer crates already proven in [research/PATTERNS.md](../research/PATTERNS.md) survey set.
 
@@ -13,7 +13,7 @@ Runtime crates, build dependencies, and dev/CI tools for the brain-cli flow. Ver
 | Crate | Used by | Role |
 |-------|---------|------|
 | **tokio** | `braind`, `brain-runtime`, `brain-ollama` | Multi-thread runtime for daemon; `full` or selective features |
-| **tonic** | `brain-proto`, `braind`, `brain-cli`, `brain-testkit` | gRPC server/client, streaming |
+| **tonic** | `brain-proto`, `braind`, `brainstem`, `brain-testkit` | gRPC server/client, streaming |
 | **prost** | `brain-proto` | Protobuf codegen |
 | **prost-types** | `brain-proto` | Timestamp, Any, etc. |
 | **tokio-stream** | `brain-runtime`, `braind` | Stream adapters for RunEvent |
@@ -27,11 +27,11 @@ Runtime crates, build dependencies, and dev/CI tools for the brain-cli flow. Ver
 
 | Crate | Used by | Role |
 |-------|---------|------|
-| **clap** 4 + `derive`, `env` | `brain-cli` | Args, subcommands, env overrides |
+| **clap** 4 + `derive`, `env` | `brainstem` | Args, subcommands, env overrides |
 | **clap_complete** | `xtask` | Shell completions generation |
-| **rustyline** | `brain-cli` | `brain chat` REPL |
-| **indicatif** | `brain-cli` | Progress for long runs (optional) |
-| **owo-colors** or **anstream** | `brain-cli` | stderr styling (ripgrep/Starship pattern) |
+| **rustyline** | `brainstem` | `brain chat` REPL |
+| **indicatif** | `brainstem` | Progress for long runs (optional) |
+| **owo-colors** or **anstream** | `brainstem` | stderr styling (ripgrep/Starship pattern) |
 
 ### Serialization & config
 
@@ -48,7 +48,7 @@ Runtime crates, build dependencies, and dev/CI tools for the brain-cli flow. Ver
 | Crate | Used by | Role |
 |-------|---------|------|
 | **thiserror** | all library crates | typed errors |
-| **anyhow** | `brain-cli`, `braind`, `xtask` | binary error context |
+| **anyhow** | `brainstem`, `braind`, `xtask` | binary error context |
 | **miette** | `brain-script` | `brain check` / compile diagnostics |
 | **color-eyre** | optional in bins | fancy panic traces (dev only) |
 
@@ -84,7 +84,7 @@ Runtime crates, build dependencies, and dev/CI tools for the brain-cli flow. Ver
 | Crate | Used by | Role |
 |-------|---------|------|
 | **tracing** | all async crates | structured logs |
-| **tracing-subscriber** | `braind`, `brain-cli` | `env-filter`, optional `json` feature |
+| **tracing-subscriber** | `braind`, `brainstem` | `env-filter`, optional `json` feature |
 
 ### Utilities
 
@@ -192,7 +192,7 @@ Installed via **cargo-binstall** or `rustup component`. See [research/tools/TOOL
 | `brain-core` | `tonic`, `reqwest`, `clap` |
 | `brain-script` | `tokio`, `tonic`, `reqwest` |
 | `brain-proto` | `brain-core`, `brain-runtime` |
-| `brain-cli` | `brain-script` directly (go through gRPC or shared compile API in runtime only for `doctor`) |
+| `brainstem` | `brain-script` directly (go through gRPC or shared compile API in runtime only for `doctor`) |
 
 CLI calls `CompileService` over gRPC for compile paths; local `brain check` may link `brain-script` only if we accept offline compile without daemon — **decision:** `brain check` works offline via direct `brain-script` link in CLI for fast CI; daemon path for `brain run`.
 

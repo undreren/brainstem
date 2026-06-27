@@ -1,8 +1,8 @@
 # Recurring patterns — Rust CLI & daemon projects
 
-Synthesis from 10 CLI/daemon repos and 4 harness projects. Written for **brain-cli** planning.
+Synthesis from 10 CLI/daemon repos and 4 harness projects. Written for **brainstem** planning.
 
-**Read first if you're deciding crate layout:** [atuin](repos/atuin.md) (daemon+CLI split), [crabtalk](repos/crabtalk.md) (layer boundaries), [PATTERNS § Recommendations](#recommendations-for-brain-cli).
+**Read first if you're deciding crate layout:** [atuin](repos/atuin.md) (daemon+CLI split), [crabtalk](repos/crabtalk.md) (layer boundaries), [PATTERNS § Recommendations](#recommendations-for-brainstem).
 
 ---
 
@@ -20,7 +20,7 @@ Almost every mature project uses a **Cargo workspace** with shared `[workspace.p
 | `xtask/` crate                           | rust-analyzer, OpenFang                                                   | Build/release/doc automation outside main tree                     |
 | `apps/` for secondary binaries           | Crabtalk, Moltis                                                          | Daemons, TUIs, channel bots as separate bins                       |
 
-**brain-cli handover already matches this:** `brain-cli` (bin) + `braind` (bin) + `brain-core` + `brain-proto` under `src/crates/`. Good.
+**brainstem handover already matches this:** `brainstem` (bin) + `braind` (bin) + `brain-core` + `brain-proto` under `src/crates/`. Good.
 
 ---
 
@@ -54,7 +54,7 @@ Almost every mature project uses a **Cargo workspace** with shared `[workspace.p
 2. **First-client spawns daemon** — Atuin fallback: CLI connects, fails, forks daemon, passes bound socket to minimize races.
 3. **`brain daemon` subcommand** — OpenFang (`openfang start`), Espanso (`espanso daemon`), Crabtalk (`crabtalkd run`).
 
-**Default socket locations:** XDG runtime dir (`$XDG_RUNTIME_DIR/...`) appears in Atuin and is in brain-cli handover. Good choice.
+**Default socket locations:** XDG runtime dir (`$XDG_RUNTIME_DIR/...`) appears in Atuin and is in brainstem handover. Good choice.
 
 ---
 
@@ -80,7 +80,7 @@ Almost every mature project uses a **Cargo workspace** with shared `[workspace.p
 | **Separate DBs per domain** | Atuin (history, KV, scripts, records) | Avoid one giant schema |
 | **Sled / other** | Moltis (some subsystems) | Secondary indexes |
 
-brain-cli handover mentions session state and vars — SQLite in `brain-core` is aligned with the field.
+brainstem handover mentions session state and vars — SQLite in `brain-core` is aligned with the field.
 
 ---
 
@@ -125,7 +125,7 @@ Start with `tracing`; add OTLP when you need dashboards.
 
 | Tool | Use |
 |------|-----|
-| **tonic-build** / **prost-build** | gRPC services (Atuin, brain-cli plan) |
+| **tonic-build** / **prost-build** | gRPC services (Atuin, brainstem plan) |
 | **protox** | Atuin (proto without protoc) |
 | **schemars** | Config/schema export (Moltis, Crabtalk) |
 
@@ -158,10 +158,10 @@ These show up across Moltis, OpenFang, Crabtalk, harness-rs, agentic-harness:
 | **cargo-nextest** | Atuin CI; subprocess-per-test; `.config/nextest.toml` |
 | **kitest** | Build custom harnesses (`harness = false`) |
 | **wiremock** / **mockito** | HTTP provider tests (Moltis) |
-| **Integration tests → daemon** | Atuin, brain-cli handover goal |
+| **Integration tests → daemon** | Atuin, brainstem handover goal |
 | **rstest** / **serial_test** | Parametrized and serial tests |
 
-For brain-cli: use **nextest** for integration tests against `braind` over gRPC; unit tests in `brain-core`.
+For brainstem: use **nextest** for integration tests against `braind` over gRPC; unit tests in `brain-core`.
 
 ---
 
@@ -187,17 +187,17 @@ Ship `brain` + `braind` in one release artifact; document launchd/systemd user u
 | **CONTRIBUTING architecture section** | Crabtalk (layer table), Moltis (crate map) |
 | **RFC / dev book** | Crabtalk (mdBook) |
 
-brain-cli already has ICM + HANDOVER; add a short `src/AGENTS.md` when workspace lands (Atuin model).
+brainstem already has ICM + HANDOVER; add a short `src/AGENTS.md` when workspace lands (Atuin model).
 
 ---
 
-## Recommendations for brain-cli
+## Recommendations for brainstem
 
 Prioritized from patterns + HANDOVER alignment:
 
 ### Do now (bootstrap)
 
-1. **Workspace under `src/`** with `brain-cli`, `braind`, `brain-core`, `brain-proto` — match Atuin/Crabtalk split.
+1. **Workspace under `src/`** with `brainstem`, `braind`, `brain-core`, `brain-proto` — match Atuin/Crabtalk split.
 2. **tonic + prost** on Unix socket — Atuin proves this for local single-user; handover already chose it.
 3. **clap 4** thin CLI; all session/VM logic in `brain-core`.
 4. **thiserror** in libs, **anyhow** in bins.

@@ -31,7 +31,7 @@ Uses `Cross.toml` for custom images, env, pre-build hooks.
 
 ---
 
-## brain-cli relevance
+## brainstem relevance
 
 HANDOVER says **macOS first, Windows not v1**. cross matters when:
 

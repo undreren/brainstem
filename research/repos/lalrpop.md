@@ -54,7 +54,7 @@ expr: i32 = {
 
 ---
 
-## brain-cli mapping
+## brainstem mapping
 
 | Lalrpop | BrainScript |
 |---------|-------------|

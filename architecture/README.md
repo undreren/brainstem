@@ -1,6 +1,6 @@
 # Architecture index
 
-Implementation blueprint for **brain-cli** — derived from comparative research and [design/HANDOVER.md](../design/HANDOVER.md).
+Implementation blueprint for **brainstem** — derived from comparative research and [design/HANDOVER.md](../design/HANDOVER.md).
 
 **Snapshot:** June 2026.
 

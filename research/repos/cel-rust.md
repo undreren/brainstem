@@ -65,7 +65,7 @@ Includes `fuzz/` and `example/` crates.
 
 ---
 
-## brain-cli mapping
+## brainstem mapping
 
 | CEL | BrainScript |
 |-----|-------------|

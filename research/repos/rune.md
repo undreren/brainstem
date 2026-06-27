@@ -76,7 +76,7 @@ Custom runtime; `termcolor` for diagnostics; modular `rune-modules` for Rust int
 
 ---
 
-## brain-cli mapping
+## brainstem mapping
 
 | Rune | BrainScript |
 |------|-------------|

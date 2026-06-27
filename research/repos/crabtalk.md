@@ -1,6 +1,6 @@
 # Crabtalk (`crabtalk/crabtalk`)
 
-**Why you care:** Best-in-class **layering documentation** for an agent daemon. Explicit rules about what each crate may do — directly applicable to brain-cli crate boundaries.
+**Why you care:** Best-in-class **layering documentation** for an agent daemon. Explicit rules about what each crate may do — directly applicable to brainstem crate boundaries.
 
 | | |
 |---|---|
@@ -89,18 +89,18 @@ crates/
 
 ---
 
-## What to steal for brain-cli
+## What to steal for brainstem
 
-1. **CONTRIBUTING layer table** — adapt for `brain-core` / `braind` / `brain-cli`.
+1. **CONTRIBUTING layer table** — adapt for `brain-core` / `braind` / `brainstem`.
 2. **"Where does my feature go?"** decision matrix.
 3. **Separate transport crate** if you add TCP debug port alongside UDS.
 4. **RFC/mdBook** for protocol decisions — overkill for v1 but good habit.
 
 ---
 
-## brain-cli mapping
+## brainstem mapping
 
-| Crabtalk | brain-cli |
+| Crabtalk | brainstem |
 |----------|-----------|
 | `wcore` | BrainScript types + frame/var traits in `brain-core` |
 | `runtime` | VM / compiler runtime (no direct I/O) |

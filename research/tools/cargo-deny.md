@@ -45,7 +45,7 @@ cargo deny check advisories licenses bans
 
 ---
 
-## brain-cli relevance
+## brainstem relevance
 
 - Run once `brain-core` pulls in `tonic`, `tokio`, `sqlx`, etc.
 - Set allow-list for licenses matching your MIT/Apache intent.

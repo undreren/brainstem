@@ -53,12 +53,12 @@ MemGPT’s core insight for agent memory design is to treat the LLM context wind
 - **Evaluation scope**: two domains (chat, doc QA); no production-scale latency, consistency-under-adversarial-input, or concurrent-session study.
 - **Baselines get lossy summaries** while MemGPT gets full history via search—comparison favors active paging when search works.
 
-### brain-cli relevance
+### brainstem relevance
 
-- Direct blueprint for **tier-3 memory** in brain-cli: working = session vars + hot facts; recall = JSONL/`--record` traces; archival = SQLite/vector store for docs and cross-session facts (see [MEMORY-PATTERNS.md](../MEMORY-PATTERNS.md)).
+- Direct blueprint for **tier-3 memory** in brainstem: working = session vars + hot facts; recall = JSONL/`--record` traces; archival = SQLite/vector store for docs and cross-session facts (see [MEMORY-PATTERNS.md](../MEMORY-PATTERNS.md)).
 - **braind** can play Queue Manager: inject memory-pressure events, run compaction (recursive summary + fact extraction), flush FIFO to durable recall without dropping data.
 - **BrainScript skills / ICM** map to read-only system instructions; **working context** maps to agent-editable core memory (replace/append tools)—distinct from procedural playbooks.
 - **Function chaining** aligns with multi-step harness loops; `request_heartbeat` ≈ internal tool loop before user-visible reply.
-- **brain-cli sweet spot**: adopt OS paging *metaphor* and explicit tiers, but prefer **harness-driven synthesis** (end-of-run fact extraction, harness-rs `MemorySynthesizer`) for writes unless the agent truly needs interactive paging; use MemGPT-style **search + pagination** for read path over large recall/archival stores.
+- **brainstem sweet spot**: adopt OS paging *metaphor* and explicit tiers, but prefer **harness-driven synthesis** (end-of-run fact extraction, harness-rs `MemorySynthesizer`) for writes unless the agent truly needs interactive paging; use MemGPT-style **search + pagination** for read path over large recall/archival stores.
 - **Defer** full Letta-style always-on self-editing in v1: higher latency, model must manage pressure correctly; start with deterministic compaction hooks + optional agent search tools.
 - **Recall storage.search** pattern informs gRPC APIs for semantic/FTS recall over past runs; **archival_storage** informs document-ingest paths for long ICM/research corpora.

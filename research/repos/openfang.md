@@ -74,13 +74,13 @@ Release profile: `lto = true`, `codegen-units = 1`, strip.
 ## Notable design choices
 
 1. **Kernel enforces capability gates** — agents declare required tools; RBAC at orchestration layer. Good model for BrainScript privilege checks.
-2. **Hands as compiled manifests** — `HAND.toml` + prompts bundled in binary. brain-cli equivalent: compiled-in default skills + user `.bs` on disk.
+2. **Hands as compiled manifests** — `HAND.toml` + prompts bundled in binary. brainstem equivalent: compiled-in default skills + user `.bs` on disk.
 3. **Single binary distribution** — workspace compiles to one artifact; internal crates aren't user-facing.
 4. **Pre-1.0 velocity** — they ship fast, break minors; pin commits for prod.
 
 ---
 
-## Lessons for brain-cli
+## Lessons for brainstem
 
 ### Take
 
@@ -93,13 +93,13 @@ Release profile: `lto = true`, `codegen-units = 1`, strip.
 
 - 40 channels, P2P wire protocol, desktop app, migration engine.
 - Full HTTP dashboard — gRPC + terminal streaming is enough for v1.
-- "Hands" scheduling — brain-cli has BrainScript `choose`/`escalate` instead.
+- "Hands" scheduling — brainstem has BrainScript `choose`/`escalate` instead.
 
 ---
 
-## brain-cli mapping
+## brainstem mapping
 
-| OpenFang | brain-cli |
+| OpenFang | brainstem |
 |----------|-----------|
 | `openfang-kernel` | `braind` session scheduler + policy |
 | `openfang-runtime` | BrainScript VM + Ollama |

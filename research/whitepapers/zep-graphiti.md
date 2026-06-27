@@ -52,11 +52,11 @@ Agent memory for production systems should be a **bi-temporal knowledge graph** 
 - No benchmark yet for **conversation + structured business data** fusion; episodic↔semantic bidirectional citation not evaluated.
 - DMR comparison is marginal; real differentiation shows only on long-context benchmarks.
 
-### brain-cli relevance
+### brainstem relevance
 
 - Validates the taxonomy in [MEMORY-PATTERNS.md](../MEMORY-PATTERNS.md): separate **episodic** (raw traces/JSONL) from **semantic** (atomic facts) with explicit **invalidation** when user state changes—do not treat memory as append-only embeddings.
-- **Bi-temporal fields** (`valid_at` / `invalid_at` plus ingestion time) are the right schema extension if brain-cli moves beyond harness-rs-style end-of-run synthesis; critical for preferences, project status, and “what changed since last session.”
-- **Hybrid retrieval** (FTS + vectors + graph proximity/BFS) aligns with brain-cli’s SQLite + sqlite-vec roadmap without requiring Neo4j on day one; community summaries are a later tier for project-wide condensation.
-- **Deferred for v1:** Graphiti’s per-message LLM ingestion pipeline is high cost; brain-cli’s sweet spot remains end-of-run `MemorySynthesizer` + optional hybrid recall, adopting Zep’s temporal fact model and invalidation logic incrementally.
+- **Bi-temporal fields** (`valid_at` / `invalid_at` plus ingestion time) are the right schema extension if brainstem moves beyond harness-rs-style end-of-run synthesis; critical for preferences, project status, and “what changed since last session.”
+- **Hybrid retrieval** (FTS + vectors + graph proximity/BFS) aligns with brainstem’s SQLite + sqlite-vec roadmap without requiring Neo4j on day one; community summaries are a later tier for project-wide condensation.
+- **Deferred for v1:** Graphiti’s per-message LLM ingestion pipeline is high cost; brainstem’s sweet spot remains end-of-run `MemorySynthesizer` + optional hybrid recall, adopting Zep’s temporal fact model and invalidation logic incrementally.
 - **Retrieval API shape** (*search → rerank → construct context string*) maps cleanly onto a `Memory` trait + `MemoryGuide` in the harness; episode-seeded BFS parallels “recent session + related entities” recall.
-- LongMemEval-s is a better evaluation target than DMR when benchmarking brain-cli memory against full-context baselines.
+- LongMemEval-s is a better evaluation target than DMR when benchmarking brainstem memory against full-context baselines.

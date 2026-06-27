@@ -35,7 +35,7 @@ Define jobs for workspace members, env vars, arguments — e.g. `cargo check -p 
 
 ---
 
-## brain-cli relevance
+## brainstem relevance
 
 Run in `src/` while building parser:
 

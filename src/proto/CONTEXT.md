@@ -1,6 +1,6 @@
 # Proto
 
-Protobuf definitions for the brain-cli ↔ braind gRPC interface. Lives under the code root (`src/proto/`). Codegen targets a future `brain-proto` crate inside `src/crates/`.
+Protobuf definitions for the brainstem ↔ braind gRPC interface. Lives under the code root (`src/proto/`). Codegen targets a future `brain-proto` crate inside `src/crates/`.
 
 ## Folder structure
 

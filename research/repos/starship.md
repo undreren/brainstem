@@ -16,7 +16,7 @@
 
 Minimal shell prompt: reads config, collects git/battery/etc. modules, prints one line. Invoked every shell draw — **latency obsessed**.
 
-No daemon; each invocation is a fresh process (opposite of brain-cli, but relevant for fast CLI paths).
+No daemon; each invocation is a fresh process (opposite of brainstem, but relevant for fast CLI paths).
 
 ---
 
@@ -61,19 +61,19 @@ Optional feature crates via dependencies (`starship-battery`).
 
 ---
 
-## Lessons for brain-cli
+## Lessons for brainstem
 
-| Starship | brain-cli |
+| Starship | brainstem |
 |----------|-----------|
 | Every prompt = new process | Every `brain prompt` should RPC to warm `braind` |
 | Config schema | BrainScript + daemon config schema |
 | Module plugin pattern | tool/skill registration (later) |
 | `starship explain` | `brain explain` for plan/debug |
 
-Single-crate works for Starship's scope. brain-cli **needs** a workspace — but keep `brain` binary crate as small as Starship's main.
+Single-crate works for Starship's scope. brainstem **needs** a workspace — but keep `brain` binary crate as small as Starship's main.
 
 ---
 
-## brain-cli mapping
+## brainstem mapping
 
 Borrow **UX and config** patterns, not architecture. Starship is the anti-daemon — it shows what happens when you *can't* keep state (optimize differently).

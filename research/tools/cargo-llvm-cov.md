@@ -40,7 +40,7 @@ cargo llvm-cov --fail-under-lines 80
 
 ---
 
-## brain-cli relevance
+## brainstem relevance
 
 Target high coverage on:
 

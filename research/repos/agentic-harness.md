@@ -66,7 +66,7 @@ Minimal stack — no tokio in workspace deps (blocking HTTP for simplicity).
 
 ---
 
-## Lessons for brain-cli
+## Lessons for brainstem
 
 ### Take
 
@@ -77,14 +77,14 @@ Minimal stack — no tokio in workspace deps (blocking HTTP for simplicity).
 
 ### Different
 
-- Blocking reqwest vs tokio+gRPC — brain-cli handover chose async daemon.
+- Blocking reqwest vs tokio+gRPC — brainstem handover chose async daemon.
 - HTTP host vs gRPC — different wire protocol, same "serve" idea.
 
 ---
 
-## brain-cli mapping
+## brainstem mapping
 
-| agentic-harness | brain-cli |
+| agentic-harness | brainstem |
 |-----------------|-----------|
 | SDK crate | `brain-core` |
 | CLI crate | `brain` |

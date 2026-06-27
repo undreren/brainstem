@@ -36,7 +36,7 @@ Supports JSON, YAML, RON, redactions, glob snapshots.
 
 ---
 
-## brain-cli relevance
+## brainstem relevance
 
 **Primary test tool** for:
 

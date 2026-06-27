@@ -44,6 +44,6 @@ Use **both** in heavy Docker CI if needed.
 
 ---
 
-## brain-cli relevance
+## brainstem relevance
 
 Worth it when workspace hits 10+ crates or CI runs on every push. Mac Studio local dev may not need it until compile times hurt.

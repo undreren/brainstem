@@ -40,6 +40,6 @@ RUN cargo build --release
 
 ---
 
-## brain-cli relevance
+## brainstem relevance
 
 Defer until you ship a `braind` Docker image. Pair with [sccache](sccache.md) for non-Docker CI.

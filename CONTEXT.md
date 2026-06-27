@@ -1,6 +1,6 @@
-# brain-cli
+# brainstem
 
-ICM project for **BrainScript** and the brain harness — design, language examples, and implementation planning. **All Rust code** lives under [`src/`](src/CONTEXT.md); the repo root is not a code tree.
+ICM project for **BrainScript** and the local agent harness — CLI (`brain`), daemon (`braind`), design, language examples, and implementation planning. **All Rust code** lives under [`src/`](src/CONTEXT.md); the repo root is not a code tree.
 
 **Start here:** [design/HANDOVER.md](design/HANDOVER.md)
 

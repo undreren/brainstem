@@ -61,7 +61,7 @@ Then map pairs → AST manually (`pest` doesn't build AST for you).
 
 ---
 
-## brain-cli mapping
+## brainstem mapping
 
 | pest | BrainScript |
 |------|-------------|

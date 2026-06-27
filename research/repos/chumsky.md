@@ -50,7 +50,7 @@ Try both on a **BrainScript expression subset** — pick whichever reads better 
 
 ---
 
-## brain-cli mapping
+## brainstem mapping
 
 | Chumsky | BrainScript |
 |---------|-------------|

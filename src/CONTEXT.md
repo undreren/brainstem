@@ -1,6 +1,6 @@
 # Src
 
-All code artifacts for brain-cli live here — Rust crates, protobuf sources, generated output, and tests. **Not a second repo:** this tree is the implementation root; the repository root is ICM navigation and design docs only.
+All code artifacts for brainstem live here — Rust crates, protobuf sources, generated output, and tests. **Not a second repo:** this tree is the implementation root; the repository root is ICM navigation and design docs only.
 
 **Build:** `cd src && cargo build && cargo test`
 

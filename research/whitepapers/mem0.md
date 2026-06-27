@@ -76,12 +76,12 @@ All experiments used **GPT-4o-mini** for extraction, update, and answer generati
 - **Operational details sparse:** Exact retrieval at query time for Mem0 (how many memories injected) less specified than write path; commercial product vs open reproducibility unclear from paper alone.
 - **Evaluation variance:** LLM-judge stochasticity; lexical metrics diverge from judge (e.g., Mem0g lower F1 on single-hop despite competitive J).
 
-### brain-cli relevance
+### brainstem relevance
 
-- **Validates the v1 write path in [MEMORY-PATTERNS.md](../MEMORY-PATTERNS.md):** per-turn or post-turn **atomic fact extraction** with **ADD/UPDATE/DELETE consolidation** is the production pattern Mem0 proves at scale—stronger than RAG-over-raw-logs and more token-efficient than full-context. brain-cli’s planned end-of-run synthesis + optional FTS/vector aligns; Mem0 argues for tightening consolidation semantics (explicit contradiction handling, not append-only JSONL).
-- **Defer graph memory:** Mem0g’s gains are category-specific (temporal); base Mem0 wins multi-hop without Neo4j. Matches brain-cli roadmap: timestamp + supersession in SQLite before any graph backend.
-- **Hybrid retrieval target:** Mem0 uses vector similarity for both update-time neighbor search and read-time recall; brain-cli should plan **FTS + vector fusion** (RRF) rather than vector-only.
+- **Validates the v1 write path in [MEMORY-PATTERNS.md](../MEMORY-PATTERNS.md):** per-turn or post-turn **atomic fact extraction** with **ADD/UPDATE/DELETE consolidation** is the production pattern Mem0 proves at scale—stronger than RAG-over-raw-logs and more token-efficient than full-context. brainstem’s planned end-of-run synthesis + optional FTS/vector aligns; Mem0 argues for tightening consolidation semantics (explicit contradiction handling, not append-only JSONL).
+- **Defer graph memory:** Mem0g’s gains are category-specific (temporal); base Mem0 wins multi-hop without Neo4j. Matches brainstem roadmap: timestamp + supersession in SQLite before any graph backend.
+- **Hybrid retrieval target:** Mem0 uses vector similarity for both update-time neighbor search and read-time recall; brainstem should plan **FTS + vector fusion** (RRF) rather than vector-only.
 - **Context injection model:** Mem0 retrieves distilled facts + timestamps into a bounded answer prompt—analogous to injecting recalled facts into BrainScript frame/supervisor context rather than replaying full session JSONL.
-- **Compaction economics:** ~7k tokens distilled from ~26k raw dialogue is a concrete budget target for `braind` long-term store per project/user; full-context is the accuracy upper bound brain-cli should not try to match on every turn.
-- **Temporal validity:** Mem0’s DELETE/contradiction ops and Mem0g’s invalidation-without-deletion echo Zep’s bi-temporal ideas at lower complexity—direct input for brain-cli fact versioning design.
+- **Compaction economics:** ~7k tokens distilled from ~26k raw dialogue is a concrete budget target for `braind` long-term store per project/user; full-context is the accuracy upper bound brainstem should not try to match on every turn.
+- **Temporal validity:** Mem0’s DELETE/contradiction ops and Mem0g’s invalidation-without-deletion echo Zep’s bi-temporal ideas at lower complexity—direct input for brainstem fact versioning design.
 - **ICM stays procedural:** Paper treats memory as semantic/episodic facts, not playbooks—reinforces keeping `CONTEXT.md` / `.bs` skills as procedural tier, not embedding them.

@@ -60,7 +60,7 @@ Used by/near: many modern Rust CLIs; pairs with winnow/chumsky.
 
 ---
 
-## brain-cli mapping
+## brainstem mapping
 
 | miette | BrainScript |
 |--------|-------------|
@@ -69,4 +69,4 @@ Used by/near: many modern Rust CLIs; pairs with winnow/chumsky.
 | `Report` | `brain check` output |
 | JSON mode | CI test `compile_errors/` |
 
-**Dependency:** add `miette` to `brain-script` and `brain-cli` early.
+**Dependency:** add `miette` to `brain-script` and `brainstem` early.

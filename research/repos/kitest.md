@@ -69,11 +69,11 @@ kitest is the **lowest-level** of these — foundation for building higher-level
 
 ---
 
-## Lessons for brain-cli
+## Lessons for brainstem
 
 ### Probably skip for v1
 
-brain-cli doesn't need a custom test harness initially — **nextest + standard `#[test]`** is enough.
+brainstem doesn't need a custom test harness initially — **nextest + standard `#[test]`** is enough.
 
 ### Consider later if
 
@@ -82,9 +82,9 @@ brain-cli doesn't need a custom test harness initially — **nextest + standard 
 
 ---
 
-## brain-cli mapping
+## brainstem mapping
 
-| kitest | brain-cli |
+| kitest | brainstem |
 |--------|-----------|
 | Custom test discovery | Future: run `.bs` conformance corpus |
 | Grouped harness | Future: VM opcode tests in batches |

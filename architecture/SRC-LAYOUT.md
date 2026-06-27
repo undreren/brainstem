@@ -1,6 +1,6 @@
 # Proposed `src/` workspace layout
 
-Target Cargo workspace for brain-cli. Migrates from the bootstrap single-crate `brain_core` to the structure below before Phase 1 ships.
+Target Cargo workspace for brainstem. Migrates from the bootstrap single-crate `brain_core` to the structure below before Phase 1 ships.
 
 **Principles:** thin binaries, fat libraries, Crabtalk-style layer rules, Atuin-style gRPC daemon, harness-rs concern decomposition without 59 crates.
 
@@ -38,7 +38,7 @@ src/
 │   ├── brain-icm/
 │   ├── brain-testkit/
 │   ├── braind/
-│   └── brain-cli/
+│   └── brainstem/
 └── tests/                        # workspace integration tests (harness = false where needed)
     ├── common/
     ├── unit/                     # thin re-exports; most unit tests stay in crates
@@ -60,7 +60,7 @@ src/
 ## Crate dependency graph
 
 ```text
-brain-cli ──────► brain-proto, brain-config
+brainstem ──────► brain-proto, brain-config
 braind ─────────► brain-proto, brain-config, brain-runtime
 brain-runtime ──► brain-core, brain-script, brain-ollama, brain-icm
 brain-core ─────► brain-ir (or brain-script), brain-config
@@ -72,7 +72,7 @@ brain-proto ────► (prost/tonic generated only)
 brain-config ───► serde, directories
 ```
 
-**Rule:** `brain-cli` and `braind` are wiring only. No business logic beyond arg parsing, transport, and lifecycle.
+**Rule:** `brainstem` and `braind` are wiring only. No business logic beyond arg parsing, transport, and lifecycle.
 
 ---
 
@@ -295,10 +295,10 @@ crates/braind/
 
 ---
 
-### `brain-cli` (binary)
+### `brainstem` (crate → `brain` binary)
 
 ```text
-crates/brain-cli/
+crates/brainstem/               # [[bin]] name = "brain"
 ├── Cargo.toml
 └── src/
     ├── main.rs
@@ -327,7 +327,7 @@ crates/brain-cli/
 
 ## Workspace `tests/` layout
 
-Integration tests live at workspace root (not inside `brain-cli` bin crate).
+Integration tests live at workspace root (not inside `brainstem` bin crate).
 
 ```text
 tests/
@@ -355,7 +355,7 @@ Use `cargo nextest` with profiles: `default` (Layers 1–3a), `golden` (Layer 3b
 
 | Phase | Crates to add |
 |-------|----------------|
-| **0 → 1** | Split workspace; `brain-proto`, `brain-config`, `braind`, `brain-cli`, `brain-ollama` skeleton |
+| **0 → 1** | Split workspace; `brain-proto`, `brain-config`, `braind`, `brainstem`, `brain-ollama` skeleton |
 | **2** | `brain-script`, `brain-runtime` compile path, `brain-testkit` |
 | **3** | `brain-core` VM + tools; integration tests |
 | **4** | Cognition (`choose`, `with`); use-case tree |
