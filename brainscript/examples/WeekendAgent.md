@@ -1,3 +1,10 @@
+# WeekendAgent
+
+Procedural weekend countdown — **deterministic skill** (no LLM). Maps to `weekend-agent.sh` from the bash harness spike.
+
+**Exercises:** `when`, `call Tool`, tool scripts (`python3`), agent manifest, `run` entrypoint.
+
+```bs
 // WeekendAgent.bs
 // BrainScript v0 draft — maps to weekend-agent.sh
 
@@ -113,3 +120,4 @@ run WeekendAgent {
     skill: time_until_weekend
     respond: result   // print skill return value to stdout
 }
+```

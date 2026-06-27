@@ -8,13 +8,23 @@ Read top-to-bottom within each section. Skip sections until they’re relevant.
 
 ---
 
-## 1. Start here — synthesis (3 docs)
+## 1. Start here — synthesis (4 docs)
 
 | # | Document | Summary |
 |---|----------|---------|
 | 1 | [PATTERNS.md](PATTERNS.md) | Cross-cutting patterns from 10 Rust CLI/daemon projects: workspace layout, gRPC vs HTTP, tokio, SQLite, clap, tracing, release. Ends with **prioritized recommendations for brain-cli**. |
 | 2 | [PARSER-PATTERNS.md](PARSER-PATTERNS.md) | Parser/interpreter patterns for the `.bs → AST → BrainIR → VM` pipeline: combinator vs hand-rolled, host integration, miette, testing. **Recommended crate choices for v1.** |
 | 3 | [tools/TOOL-PATTERNS.md](tools/TOOL-PATTERNS.md) | How third-party Rust tools compose (bacon, miri, deny, nextest, sccache). **Phased tool stack** for local dev and CI. |
+| 4 | [MEMORY-PATTERNS.md](MEMORY-PATTERNS.md) | Long-term agent memory: taxonomy, RAG/hybrid retrieval, Mem0/Zep/Letta/LangMem/Cognee, Rust crates (sqlite-vec, rig, fastembed), nexo-rs/harness-rs patterns. **Prioritized memory roadmap for brain-cli.** |
+
+### Whitepapers (agent memory)
+
+| # | PDF | Summary | Topic |
+|---|-----|---------|-------|
+| W1 | [memgpt.pdf](whitepapers/memgpt.pdf) | [memgpt.md](whitepapers/memgpt.md) | MemGPT — OS-style virtual context / paging |
+| W2 | [zep-graphiti.pdf](whitepapers/zep-graphiti.pdf) | [zep-graphiti.md](whitepapers/zep-graphiti.md) | Zep/Graphiti — bi-temporal knowledge graph memory |
+| W3 | [mem0.pdf](whitepapers/mem0.pdf) | [mem0.md](whitepapers/mem0.md) | Mem0 — incremental fact extraction + consolidation |
+| W4 | [cognee-kg-llm.pdf](whitepapers/cognee-kg-llm.pdf) | [cognee-kg-llm.md](whitepapers/cognee-kg-llm.md) | Cognee — tuning the KG↔LLM interface |
 
 ---
 
@@ -43,10 +53,10 @@ Read when designing the agent loop, tools, and sessions — parallel to daemon d
 
 | # | Document | Summary |
 |---|----------|---------|
-| 14 | [repos/harness-rs.md](repos/harness-rs.md) | Modular coding-agent harness: loop, permissions, sandbox, MCP, optional daemon. **Checklist of harness concerns.** |
-| 15 | [repos/agentic-harness.md](repos/agentic-harness.md) | Tiny workspace (SDK + CLI): `doctor`, `smoke`, templates. Scope control reference. |
-| 16 | [repos/nextest.md](repos/nextest.md) | Test runner for integration tests against `braind` over gRPC; `.config/nextest.toml`. |
-| 17 | [repos/kitest.md](repos/kitest.md) | Custom test harness toolkit — defer until large `.bs` conformance corpus. |
+| 15 | [repos/harness-rs.md](repos/harness-rs.md) | Modular coding-agent harness: loop, permissions, sandbox, MCP, optional daemon. **Checklist of harness concerns.** Memory trait + synthesizer — read with [MEMORY-PATTERNS.md](MEMORY-PATTERNS.md). |
+| 16 | [repos/agentic-harness.md](repos/agentic-harness.md) | Tiny workspace (SDK + CLI): `doctor`, `smoke`, templates. Scope control reference. |
+| 17 | [repos/nextest.md](repos/nextest.md) | Test runner for integration tests against `braind` over gRPC; `.config/nextest.toml`. |
+| 18 | [repos/kitest.md](repos/kitest.md) | Custom test harness toolkit — defer until large `.bs` conformance corpus. |
 
 ---
 
@@ -56,19 +66,19 @@ Read when implementing `brain-script` (lexer, AST, privileges, BrainIR).
 
 | # | Document | Summary |
 |---|----------|---------|
-| 18 | [repos/cel-rust.md](repos/cel-rust.md) | **Smallest compile→execute loop** — read first. `Program::compile` / `execute`, host `Context`. |
-| 19 | [repos/starlark-rust.md](repos/starlark-rust.md) | Syntax crate separate from eval; analysis before run. Model for privilege checking. |
-| 20 | [repos/rune.md](repos/rune.md) | parse → HIR → stack VM, diagnostics, mdBook. Roadmap for a real bytecode path. |
-| 21 | [repos/nushell.md](repos/nushell.md) | `nu-parser` modular recursive descent + `type_check.rs`. Best open-source parser engineering. |
-| 22 | [repos/winnow.md](repos/winnow.md) | Parser combinators — **likely v1 pick** for BrainScript expressions/blocks. |
-| 23 | [repos/miette.md](repos/miette.md) | Diagnostic rendering for `brain check` / `brain compile`. |
-| 24 | [repos/rhai.md](repos/rhai.md) | Embedded AST walker; host fn registration. Script as control layer over Rust. |
-| 25 | [repos/ruff-parser.md](repos/ruff-parser.md) | Hand-written lexer/parser at scale; snapshot tests, semantic error pass. |
-| 26 | [repos/boa.md](repos/boa.md) | Full lexer → AST → bytecode → GC pipeline. Roadmap, not v1 copy target. |
-| 27 | [repos/chumsky.md](repos/chumsky.md) | Combinators with error recovery — alternative to winnow. |
-| 28 | [repos/pest.md](repos/pest.md) | PEG grammar in `.pest` files — if grammar stabilizes early. |
-| 29 | [repos/lalrpop.md](repos/lalrpop.md) | LR parser generator — expression grammars with precedence. |
-| 30 | [repos/tree-sitter.md](repos/tree-sitter.md) | Incremental parsing for future IDE/LSP — defer post-v1. |
+| 19 | [repos/cel-rust.md](repos/cel-rust.md) | **Smallest compile→execute loop** — read first. `Program::compile` / `execute`, host `Context`. |
+| 20 | [repos/starlark-rust.md](repos/starlark-rust.md) | Syntax crate separate from eval; analysis before run. Model for privilege checking. |
+| 21 | [repos/rune.md](repos/rune.md) | parse → HIR → stack VM, diagnostics, mdBook. Roadmap for a real bytecode path. |
+| 22 | [repos/nushell.md](repos/nushell.md) | `nu-parser` modular recursive descent + `type_check.rs`. Best open-source parser engineering. |
+| 23 | [repos/winnow.md](repos/winnow.md) | Parser combinators — **likely v1 pick** for BrainScript expressions/blocks. |
+| 24 | [repos/miette.md](repos/miette.md) | Diagnostic rendering for `brain check` / `brain compile`. |
+| 25 | [repos/rhai.md](repos/rhai.md) | Embedded AST walker; host fn registration. Script as control layer over Rust. |
+| 26 | [repos/ruff-parser.md](repos/ruff-parser.md) | Hand-written lexer/parser at scale; snapshot tests, semantic error pass. |
+| 27 | [repos/boa.md](repos/boa.md) | Full lexer → AST → bytecode → GC pipeline. Roadmap, not v1 copy target. |
+| 28 | [repos/chumsky.md](repos/chumsky.md) | Combinators with error recovery — alternative to winnow. |
+| 29 | [repos/pest.md](repos/pest.md) | PEG grammar in `.pest` files — if grammar stabilizes early. |
+| 30 | [repos/lalrpop.md](repos/lalrpop.md) | LR parser generator — expression grammars with precedence. |
+| 31 | [repos/tree-sitter.md](repos/tree-sitter.md) | Incremental parsing for future IDE/LSP — defer post-v1. |
 
 ---
 
@@ -80,49 +90,49 @@ Read when setting up Mac Studio workflow and CI. Index: [tools/CONTEXT.md](tools
 
 | # | Document | Summary |
 |---|----------|---------|
-| 31 | [tools/just.md](tools/just.md) | `justfile` recipes — `just check`, `just test`. Highest-star glue tool. |
-| 32 | [tools/bacon.md](tools/bacon.md) | Background `cargo check`/test on save with TUI. Replaces archived cargo-watch. |
-| 33 | [tools/cargo-binstall.md](tools/cargo-binstall.md) | Install CLI tools from prebuilt binaries in seconds. |
+| 32 | [tools/just.md](tools/just.md) | `justfile` recipes — `just check`, `just test`. Highest-star glue tool. |
+| 33 | [tools/bacon.md](tools/bacon.md) | Background `cargo check`/test on save with TUI. Replaces archived cargo-watch. |
+| 34 | [tools/cargo-binstall.md](tools/cargo-binstall.md) | Install CLI tools from prebuilt binaries in seconds. |
 
 ### Testing & correctness
 
 | # | Document | Summary |
 |---|----------|---------|
-| 34 | [tools/insta.md](tools/insta.md) | Snapshot tests for BrainIR, diagnostics, CLI output. |
-| 35 | [tools/proptest.md](tools/proptest.md) | Property-based tests for parser invariants. |
-| 36 | [tools/cargo-llvm-cov.md](tools/cargo-llvm-cov.md) | LLVM source coverage — modern tarpaulin replacement. |
-| 37 | [tools/miri.md](tools/miri.md) | MIR interpreter for UB in `unsafe` — nightly `cargo miri test`. |
-| 38 | [tools/cargo-fuzz.md](tools/cargo-fuzz.md) | libFuzzer scaffolding for parser robustness. |
-| 39 | [tools/cargo-mutants.md](tools/cargo-mutants.md) | Mutation testing — find weak tests (periodic CI). |
-| 40 | [tools/loom.md](tools/loom.md) | Concurrency model checker — only if custom lock-free state. |
-| 41 | [tools/cargo-hack.md](tools/cargo-hack.md) | Test all feature-flag combinations in workspace. |
+| 37 | [tools/insta.md](tools/insta.md) | Snapshot tests for BrainIR, diagnostics, CLI output. |
+| 38 | [tools/proptest.md](tools/proptest.md) | Property-based tests for parser invariants. |
+| 39 | [tools/cargo-llvm-cov.md](tools/cargo-llvm-cov.md) | LLVM source coverage — modern tarpaulin replacement. |
+| 40 | [tools/miri.md](tools/miri.md) | MIR interpreter for UB in `unsafe` — nightly `cargo miri test`. |
+| 41 | [tools/cargo-fuzz.md](tools/cargo-fuzz.md) | libFuzzer scaffolding for parser robustness. |
+| 42 | [tools/cargo-mutants.md](tools/cargo-mutants.md) | Mutation testing — find weak tests (periodic CI). |
+| 43 | [tools/loom.md](tools/loom.md) | Concurrency model checker — only if custom lock-free state. |
+| 44 | [tools/cargo-hack.md](tools/cargo-hack.md) | Test all feature-flag combinations in workspace. |
 
 ### Supply chain & API
 
 | # | Document | Summary |
 |---|----------|---------|
-| 42 | [tools/cargo-deny.md](tools/cargo-deny.md) | Licenses, advisories, banned crates, duplicates — main policy gate. |
-| 43 | [tools/cargo-audit.md](tools/cargo-audit.md) | Minimal RustSec CVE scan — lighter than deny. |
-| 44 | [tools/cargo-semver-checks.md](tools/cargo-semver-checks.md) | Breaking-change detection when publishing library crates. |
+| 45 | [tools/cargo-deny.md](tools/cargo-deny.md) | Licenses, advisories, banned crates, duplicates — main policy gate. |
+| 46 | [tools/cargo-audit.md](tools/cargo-audit.md) | Minimal RustSec CVE scan — lighter than deny. |
+| 47 | [tools/cargo-semver-checks.md](tools/cargo-semver-checks.md) | Breaking-change detection when publishing library crates. |
 
 ### Build speed & CI
 
 | # | Document | Summary |
 |---|----------|---------|
-| 45 | [tools/sccache.md](tools/sccache.md) | Shared compiler cache for CI / teams. |
-| 46 | [tools/mold.md](tools/mold.md) | Fast linker — big win on large Linux release builds. |
-| 47 | [tools/cargo-chef.md](tools/cargo-chef.md) | Docker layer caching for dependency compile. |
-| 48 | [tools/cross.md](tools/cross.md) | Cross-compile/test in Docker — defer until non-macOS targets. |
+| 48 | [tools/sccache.md](tools/sccache.md) | Shared compiler cache for CI / teams. |
+| 49 | [tools/mold.md](tools/mold.md) | Fast linker — big win on large Linux release builds. |
+| 50 | [tools/cargo-chef.md](tools/cargo-chef.md) | Docker layer caching for dependency compile. |
+| 51 | [tools/cross.md](tools/cross.md) | Cross-compile/test in Docker — defer until non-macOS targets. |
 
 ### Debug & hygiene
 
 | # | Document | Summary |
 |---|----------|---------|
-| 49 | [tools/cargo-expand.md](tools/cargo-expand.md) | Expand macros — tonic/clap/proc-macro debugging. |
-| 50 | [tools/tokio-console.md](tools/tokio-console.md) | Live async task debugger for stuck `braind` awaits. |
-| 51 | [tools/typos.md](tools/typos.md) | Spell checker for docs and source. |
-| 52 | [tools/taplo.md](tools/taplo.md) | Format/lint TOML (`Cargo.toml`, `deny.toml`). |
-| 53 | [tools/watchexec.md](tools/watchexec.md) | Generic file watcher — proto regen, non-cargo jobs. |
+| 52 | [tools/cargo-expand.md](tools/cargo-expand.md) | Expand macros — tonic/clap/proc-macro debugging. |
+| 53 | [tools/tokio-console.md](tools/tokio-console.md) | Live async task debugger for stuck `braind` awaits. |
+| 54 | [tools/typos.md](tools/typos.md) | Spell checker for docs and source. |
+| 55 | [tools/taplo.md](tools/taplo.md) | Format/lint TOML (`Cargo.toml`, `deny.toml`). |
+| 56 | [tools/watchexec.md](tools/watchexec.md) | Generic file watcher — proto regen, non-cargo jobs. |
 
 ---
 
@@ -139,8 +149,9 @@ Read when setting up Mac Studio workflow and CI. Index: [tools/CONTEXT.md](tools
 
 1. [PATTERNS.md](PATTERNS.md)  
 2. [PARSER-PATTERNS.md](PARSER-PATTERNS.md)  
-3. [tools/TOOL-PATTERNS.md](tools/TOOL-PATTERNS.md)  
-4. [repos/atuin.md](repos/atuin.md)  
+3. [MEMORY-PATTERNS.md](MEMORY-PATTERNS.md)  
+4. [tools/TOOL-PATTERNS.md](tools/TOOL-PATTERNS.md)  
+5. [repos/atuin.md](repos/atuin.md)  
 5. [repos/crabtalk.md](repos/crabtalk.md)  
 6. [repos/cel-rust.md](repos/cel-rust.md)  
 7. [repos/winnow.md](repos/winnow.md) + [repos/miette.md](repos/miette.md)  

@@ -1,3 +1,10 @@
+# ChessNewsAgent
+
+Multi-agent lichess blog scanner with inner `PostSummarizer` frames. Maps to `chess-news-agent.sh` from the bash harness spike.
+
+**Exercises:** `with Agent`, `choose` / `refuse` / `escalate`, `for each`, var spill (`Curl`), `read var as html`, frame policies (`outer_only` / `inner_only`).
+
+```bs
 // ChessNewsAgent.bs
 // BrainScript v0 draft — maps to chess-news-agent.sh
 
@@ -82,7 +89,7 @@ print(datetime.now().astimezone().isoformat(timespec='seconds'))
 // --- agents ---------------------------------------------------------------
 
 agent PostSummarizer {
-    model: gemma4:12b-mlx
+    model: gemma4:e4b-mlx
     system: """
         You summarize a single Lichess blog post.
         Read the HTML var, extract title and 2–4 sentence summary.
@@ -172,3 +179,4 @@ run ChessNewsAgent {
     skill: scan_lichess_blog
     respond: result
 }
+```

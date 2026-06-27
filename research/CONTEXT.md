@@ -12,6 +12,8 @@ research/
 ├── README.md
 ├── PATTERNS.md
 ├── PARSER-PATTERNS.md
+├── MEMORY-PATTERNS.md
+├── whitepapers/
 ├── repos/
 └── tools/
 ```
@@ -23,6 +25,8 @@ research/
 | [README.md](README.md) | **Human index** — reading order and summaries for all research docs. |
 | [PATTERNS.md](PATTERNS.md) | Cross-project patterns for CLI/daemon architecture. |
 | [PARSER-PATTERNS.md](PARSER-PATTERNS.md) | Cross-project patterns for parsers, interpreters, BrainScript compile pipeline. |
+| [MEMORY-PATTERNS.md](MEMORY-PATTERNS.md) | Agent long-term memory: theory, RAG, platforms, Rust crates, brain-cli roadmap. |
+| [whitepapers/](whitepapers/) | arXiv PDFs on agent memory + summaries: `memgpt`, `zep-graphiti`, `mem0`, `cognee-kg-llm`. |
 
 ## Areas
 

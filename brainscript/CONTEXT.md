@@ -1,6 +1,8 @@
 # BrainScript
 
-BrainScript (`.bs`) — agent programming language with cognition primitives (`choose`, `reasoning`, `escalate`, `with`). Examples live here; language spec evolves in `design/HANDOVER.md` §4.
+BrainScript (`.bs`) — agent programming language with cognition primitives (`choose`, `reasoning`, `escalate`, `with`). Reference programs live here as **markdown with fenced `bs` blocks**; language spec evolves in `design/HANDOVER.md` §4.
+
+**Convention:** each example is a `.md` file; the runnable program is the single ` ```bs ` fenced block. `brain check` / `brain run` accept either a `.bs` path or a `.md` path (extract block) once the compiler ships.
 
 ## Folder structure
 
@@ -8,13 +10,13 @@ BrainScript (`.bs`) — agent programming language with cognition primitives (`c
 brainscript/
 ├── CONTEXT.md
 └── examples/
-    ├── WeekendAgent.bs
-    └── ChessNewsAgent.bs
+    ├── WeekendAgent.md
+    └── ChessNewsAgent.md
 ```
 
 ## Contents
 
 | Path | Description |
 |------|-------------|
-| [examples/WeekendAgent.bs](examples/WeekendAgent.bs) | Procedural weekend countdown (deterministic skill). |
-| [examples/ChessNewsAgent.bs](examples/ChessNewsAgent.bs) | Multi-agent lichess scanner with inner PostSummarizer. |
+| [examples/WeekendAgent.md](examples/WeekendAgent.md) | Procedural weekend countdown (deterministic skill). |
+| [examples/ChessNewsAgent.md](examples/ChessNewsAgent.md) | Multi-agent lichess scanner with inner PostSummarizer. |

@@ -116,7 +116,7 @@ Don't build async into the VM for v1 — **pause VM → call Ollama → resume**
 | **Fuzz** | Rhai fuzz, pest fuzz, cel-rust fuzz |
 | **Round-trip** | parse → print → parse |
 
-Ship `brainscript/examples/*.bs` as **must-parse** corpus; `compile_errors/` as **must-fail-with-code**.
+Ship `brainscript/examples/*.md` (`bs` fenced blocks) as **must-parse** corpus; `compile_errors/` as **must-fail-with-code**.
 
 ---
 

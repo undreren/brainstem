@@ -11,6 +11,7 @@ ICM project for **BrainScript** and the brain harness — design, language examp
 ├── AGENTS.md
 ├── CONTEXT.md
 ├── README.md
+├── architecture/
 ├── design/
 ├── research/
 ├── brainscript/
@@ -30,6 +31,7 @@ ICM project for **BrainScript** and the brain harness — design, language examp
 
 | Title | Path | Role |
 |-------|------|------|
+| Architecture | [architecture/](architecture/CONTEXT.md) | Proposed `src/` layout, dependencies, C4 model, testing methodology. |
 | Design | [design/](design/CONTEXT.md) | Handover, architecture decisions, planning. |
 | BrainScript | [brainscript/](brainscript/CONTEXT.md) | `.bs` examples and reference programs. |
 | Research | [research/](research/CONTEXT.md) | Comparative study of Rust CLI/daemon and harness projects. |

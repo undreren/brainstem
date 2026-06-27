@@ -10,15 +10,15 @@ Synthesis from 10 CLI/daemon repos and 4 harness projects. Written for **brain-c
 
 Almost every mature project uses a **Cargo workspace** with shared `[workspace.package]` and `[workspace.dependencies]`.
 
-| Pattern | Examples | Notes |
-|---------|----------|-------|
-| `crates/*` glob | Atuin, OpenFang, harness-rs | Default for 5–20 crates |
-| Explicit member list | Moltis (59 crates), Vector | Needed when optional/platform crates proliferate |
-| Lib crates + thin bin | Atuin (`atuin` + `atuin-daemon`), Crabtalk (`crabtalkd` + `crabtalk-cli`) | Binaries are wiring; logic lives in libs |
-| Single published bin, many internal libs | OpenFang, Moltis | One user-facing binary; workspace crates are implementation detail |
-| Library-first, CLI is consumer | ripgrep, Helix (`helix-core`) | Even without a daemon, split reusable core from UX |
-| `xtask/` crate | rust-analyzer, OpenFang | Build/release/doc automation outside main tree |
-| `apps/` for secondary binaries | Crabtalk, Moltis | Daemons, TUIs, channel bots as separate bins |
+| Pattern                                  | Examples                                                                  | Notes                                                              |
+| ---------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| `crates/*` glob                          | Atuin, OpenFang, harness-rs                                               | Default for 5–20 crates                                            |
+| Explicit member list                     | Moltis (59 crates), Vector                                                | Needed when optional/platform crates proliferate                   |
+| Lib crates + thin bin                    | Atuin (`atuin` + `atuin-daemon`), Crabtalk (`crabtalkd` + `crabtalk-cli`) | Binaries are wiring; logic lives in libs                           |
+| Single published bin, many internal libs | OpenFang, Moltis                                                          | One user-facing binary; workspace crates are implementation detail |
+| Library-first, CLI is consumer           | ripgrep, Helix (`helix-core`)                                             | Even without a daemon, split reusable core from UX                 |
+| `xtask/` crate                           | rust-analyzer, OpenFang                                                   | Build/release/doc automation outside main tree                     |
+| `apps/` for secondary binaries           | Crabtalk, Moltis                                                          | Daemons, TUIs, channel bots as separate bins                       |
 
 **brain-cli handover already matches this:** `brain-cli` (bin) + `braind` (bin) + `brain-core` + `brain-proto` under `src/crates/`. Good.
 

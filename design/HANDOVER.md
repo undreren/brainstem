@@ -497,7 +497,7 @@ src/tests/fixtures/
 
 1. `cd src && cargo fmt --check && clippy -D warnings && cargo test`
 2. `buf lint` (proto)
-3. `brain check` on `brainscript/examples/*.bs`
+3. `brain check` on `brainscript/examples/*.md` (or extracted `.bs`)
 4. MSRV pin (Rust 1.85+ for edition 2024 if used)
 
 ---
@@ -549,7 +549,7 @@ src/tests/fixtures/
 - [x] Handover document
 - [x] Proto draft
 - [x] Empty `brain_core` crate under `src/`
-- [ ] Copy `BrainScript/*.bs` examples into `brainscript/examples/`
+- [x] Reference programs in `brainscript/examples/*.md` (fenced `bs` blocks; sourced from `agent-funsies/BrainScript/`)
 
 ### Phase 1 — Daemon skeleton (2 weeks)
 
