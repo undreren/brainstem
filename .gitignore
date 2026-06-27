@@ -1,0 +1,23 @@
+.DS_Store
+**/node_modules/
+
+# Rust (all under src/)
+src/target/
+src/**/target/
+src/Cargo.lock
+**/*.rs.bk
+
+# Protobuf / buf generated
+src/gen/
+src/crates/brain-proto/src/gen/
+
+# Brain runtime state (local dev)
+*.log
+.brain/
+
+# IDE
+.idea/
+.vscode/
+
+# Generated plans (local)
+brainscript/generated/

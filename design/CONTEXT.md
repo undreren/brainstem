@@ -1,0 +1,1 @@
+Architecture, handover documents, and implementation planning for brain-cli and braind. **Project rules:** treat `HANDOVER.md` as the canonical spec; update it when making architectural decisions; keep `src/proto/` in sync.

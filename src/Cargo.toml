@@ -1,0 +1,20 @@
+[package]
+name = "brain_core"
+version = "0.1.0"
+edition = "2021"
+description = "Brain harness runtime — BrainScript execution, gRPC daemon, Ollama provider"
+license = "MIT"
+repository = "https://github.com/kasperallerslev/brain-cli"
+
+[lib]
+path = "src/lib.rs"
+
+# Workspace split planned — see ../design/HANDOVER.md §3.2
+# [workspace]
+# members = ["crates/brain-cli", "crates/braind", ...]
+
+[dependencies]
+# Phase 1+: tonic, prost, tokio, clap, serde, tracing, ...
+
+[dev-dependencies]
+# Phase 1+: insta, tempfile, mockito, ...

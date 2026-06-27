@@ -1,0 +1,438 @@
+syntax = "proto3";
+
+package brain.v1;
+
+// Brain harness gRPC API — v1
+// Source of truth for brain-cli ↔ braind communication.
+// See design/HANDOVER.md for semantics.
+
+option java_multiple_files = true;
+
+// =============================================================================
+// Common
+// =============================================================================
+
+message Empty {}
+
+message VersionInfo {
+  string brain_cli_version = 1;
+  string braind_version = 2;
+  string brain_ir_version = 3;
+  string proto_version = 4;  // "v1"
+}
+
+enum RunMode {
+  RUN_MODE_UNSPECIFIED = 0;
+  RUN_MODE_EXECUTE = 1;
+  RUN_MODE_EMIT_PLAN = 2;
+  RUN_MODE_COMPILE_ONLY = 3;
+  RUN_MODE_DRY_RUN = 4;
+}
+
+enum InteractionMode {
+  INTERACTION_MODE_UNSPECIFIED = 0;
+  INTERACTION_MODE_ASK = 1;
+  INTERACTION_MODE_PLAN = 2;
+  INTERACTION_MODE_COMMAND = 3;
+}
+
+message RunFlags {
+  RunMode mode = 1;
+  InteractionMode interaction_mode = 2;
+  bool emit_plan = 3;
+  bool no_execute = 4;
+  bool dry_run = 5;
+  bool interactive = 6;
+}
+
+message AgentRef {
+  string name = 1;
+  string file_path = 2;  // optional .bs manifest path
+}
+
+message ModelOverride {
+  string provider = 1;  // "ollama" in v1
+  string model = 2;
+  map<string, string> options = 3;  // e.g. num_ctx, keep_alive
+}
+
+message Diagnostic {
+  string code = 1;       // e.g. E030
+  string message = 2;
+  string file = 3;
+  uint32 line = 4;
+  uint32 column = 5;
+  string severity = 6;   // error | warning | note
+}
+
+message Reason {
+  string summary = 1;
+  repeated string factors = 2;
+  optional float confidence = 3;
+}
+
+// =============================================================================
+// DaemonService
+// =============================================================================
+
+service DaemonService {
+  rpc Health(HealthRequest) returns (HealthResponse);
+  rpc GetVersion(Empty) returns (VersionInfo);
+  rpc GetConfig(GetConfigRequest) returns (ConfigSnapshot);
+  rpc Shutdown(ShutdownRequest) returns (Empty);
+}
+
+message HealthRequest {}
+
+message HealthResponse {
+  bool healthy = 1;
+  string socket_path = 2;
+  uint32 active_sessions = 3;
+  bool ollama_reachable = 4;
+}
+
+message GetConfigRequest {}
+
+message ConfigSnapshot {
+  string ollama_host = 1;
+  string default_model = 2;
+  string socket_path = 3;
+  uint32 max_turns = 4;
+  uint32 max_frame_depth = 5;
+  uint64 spill_threshold_bytes = 6;
+}
+
+message ShutdownRequest {
+  bool force = 1;
+  uint32 grace_seconds = 2;
+}
+
+// =============================================================================
+// SessionService
+// =============================================================================
+
+service SessionService {
+  rpc CreateSession(CreateSessionRequest) returns (Session);
+  rpc GetSession(GetSessionRequest) returns (Session);
+  rpc ListSessions(ListSessionsRequest) returns (ListSessionsResponse);
+  rpc KillSession(KillSessionRequest) returns (Empty);
+}
+
+message CreateSessionRequest {
+  string workdir = 1;
+  AgentRef agent = 2;
+  ModelOverride model_override = 3;
+  RunFlags flags = 4;
+  map<string, string> metadata = 5;
+}
+
+message Session {
+  string session_id = 1;
+  string workdir = 2;
+  AgentRef agent = 3;
+  InteractionMode interaction_mode = 4;
+  string created_at = 5;  // RFC3339
+  string state = 6;       // idle | running | waiting_user | escalated | done | error
+}
+
+message GetSessionRequest {
+  string session_id = 1;
+}
+
+message ListSessionsRequest {}
+
+message ListSessionsResponse {
+  repeated Session sessions = 1;
+}
+
+message KillSessionRequest {
+  string session_id = 1;
+}
+
+// =============================================================================
+// CompileService
+// =============================================================================
+
+service CompileService {
+  rpc Compile(CompileRequest) returns (CompileResponse);
+  rpc EmitPlan(EmitPlanRequest) returns (EmitPlanResponse);
+  rpc CheckPrivileges(CheckPrivilegesRequest) returns (CheckPrivilegesResponse);
+}
+
+message CompileRequest {
+  string source_path = 1;
+  string source_text = 2;  // alternative to path
+  string workdir = 3;
+  bool strict = 4;
+}
+
+message CompileResponse {
+  bool ok = 1;
+  repeated Diagnostic diagnostics = 2;
+  string brain_ir_json = 3;
+  string normalized_source = 4;
+}
+
+message EmitPlanRequest {
+  string session_id = 1;
+  string prompt = 2;
+  AgentRef agent = 3;
+  ModelOverride model_override = 4;
+  string workdir = 5;
+  string existing_skill = 6;  // force skill match if set
+  bool on_demand_only = 7;    // emit fragment vs full file
+}
+
+message EmitPlanResponse {
+  bool ok = 1;
+  repeated Diagnostic diagnostics = 2;
+  string plan_source = 3;     // .bs text
+  string suggested_skill_name = 4;
+  repeated string warnings = 5;
+}
+
+message CheckPrivilegesRequest {
+  string source_path = 1;
+  string source_text = 2;
+  AgentRef agent = 3;
+}
+
+message CheckPrivilegesResponse {
+  bool ok = 1;
+  repeated Diagnostic violations = 2;
+}
+
+// =============================================================================
+// RunService — script execution & one-shot prompt
+// =============================================================================
+
+service RunService {
+  rpc RunScript(RunScriptRequest) returns (stream RunEvent);
+  rpc Prompt(PromptRequest) returns (stream RunEvent);
+}
+
+message RunScriptRequest {
+  string session_id = 1;
+  string script_path = 2;
+  ModelOverride model_override = 3;
+  RunFlags flags = 4;
+  string workdir = 5;
+  string entry_skill = 6;  // optional override
+}
+
+message PromptRequest {
+  string session_id = 1;
+  string prompt = 2;
+  AgentRef agent = 3;
+  ModelOverride model_override = 4;
+  RunFlags flags = 5;
+  string workdir = 6;
+  string skill = 7;
+}
+
+// =============================================================================
+// StreamService — interactive chat
+// =============================================================================
+
+service StreamService {
+  rpc Chat(stream ChatClientMessage) returns (stream ChatServerMessage);
+}
+
+message ChatClientMessage {
+  oneof payload {
+    ChatOpen open = 1;
+    ChatUserMessage user = 2;
+    ChatModeChange mode = 3;
+    ChatCommand command = 4;
+    ChatEscalationResponse escalation_response = 5;
+    ChatClose close = 6;
+  }
+}
+
+message ChatOpen {
+  string workdir = 1;
+  AgentRef agent = 2;
+  ModelOverride model_override = 3;
+  InteractionMode mode = 4;
+  string resume_session_id = 5;
+}
+
+message ChatUserMessage {
+  string text = 1;
+}
+
+message ChatModeChange {
+  InteractionMode mode = 1;
+}
+
+message ChatCommand {
+  string name = 1;  // emit | run | session | quit
+  repeated string args = 2;
+}
+
+message ChatEscalationResponse {
+  string frame_id = 1;
+  oneof resolution {
+    bool escalate_further = 2;
+    string resolve_text = 3;
+    Reason resolve_reason = 4;
+  }
+}
+
+message ChatClose {}
+
+message ChatServerMessage {
+  oneof payload {
+    Session session = 1;
+    RunEvent event = 2;
+    ChatAssistantDelta assistant_delta = 3;
+    ChatAssistantDone assistant_done = 4;
+    ChatSystemNotice notice = 5;
+    ChatPromptInput input_request = 6;
+  }
+}
+
+message ChatAssistantDelta {
+  string text = 1;
+}
+
+message ChatAssistantDone {
+  string full_text = 1;
+}
+
+message ChatSystemNotice {
+  string text = 1;
+  string level = 2;  // info | warn | error
+}
+
+message ChatPromptInput {
+  string prompt = 1;
+  string escalation_frame_id = 2;
+}
+
+// =============================================================================
+// RunEvent — ordered execution stream
+// =============================================================================
+
+message RunEvent {
+  string session_id = 1;
+  uint64 seq = 2;
+  string timestamp = 3;  // RFC3339
+
+  oneof event {
+    SessionStarted session_started = 10;
+    SessionFinished session_finished = 11;
+    FrameEntered frame_entered = 12;
+    FrameExited frame_exited = 13;
+    ToolCallStarted tool_call_started = 14;
+    ToolCallFinished tool_call_finished = 15;
+    ChoiceRequested choice_requested = 16;
+    ChoiceMade choice_made = 17;
+    EscalationRaised escalation_raised = 18;
+    EscalationResolved escalation_resolved = 19;
+    LlmTurnStarted llm_turn_started = 20;
+    LlmTurnFinished llm_turn_finished = 21;
+    VarSpilled var_spilled = 22;
+    LogLine log_line = 23;
+    PlanEmitted plan_emitted = 24;
+    Respond respond = 25;
+    RunError error = 26;
+  }
+}
+
+message SessionStarted {
+  AgentRef agent = 1;
+  string script_path = 2;
+  string prompt = 3;
+}
+
+message SessionFinished {
+  int32 exit_code = 1;
+  string summary = 2;
+}
+
+message FrameEntered {
+  string agent_name = 1;
+  uint32 depth = 2;
+  string skill_name = 3;
+}
+
+message FrameExited {
+  string agent_name = 1;
+  uint32 depth = 2;
+  string result_summary = 3;
+}
+
+message ToolCallStarted {
+  string tool_name = 1;
+  string arguments_json = 2;
+}
+
+message ToolCallFinished {
+  string tool_name = 1;
+  string result_json = 2;
+  bool ok = 3;
+  string error = 4;
+}
+
+message ChoiceRequested {
+  string question = 1;
+  repeated string options = 2;
+  bool allow_refuse = 3;
+}
+
+message ChoiceMade {
+  string option = 1;
+  Reason reasoning = 2;
+  bool refused = 3;
+}
+
+message EscalationRaised {
+  string frame_id = 1;
+  string escalator_agent = 2;
+  string issue = 3;
+  uint32 depth = 4;
+}
+
+message EscalationResolved {
+  string frame_id = 1;
+  string resolver = 2;  // agent name or "user"
+  string decision = 3;
+  Reason rationale = 4;
+}
+
+message LlmTurnStarted {
+  string model = 1;
+}
+
+message LlmTurnFinished {
+  string model = 1;
+  uint32 prompt_tokens = 2;
+  uint32 completion_tokens = 3;
+}
+
+message VarSpilled {
+  string var_name = 1;
+  uint64 bytes = 2;
+  string preview = 3;
+}
+
+message LogLine {
+  string level = 1;
+  string message = 2;
+}
+
+message PlanEmitted {
+  string source = 1;
+  string suggested_skill_name = 2;
+}
+
+message Respond {
+  string text = 1;
+}
+
+message RunError {
+  string code = 1;
+  string message = 2;
+  bool terminal = 3;
+}
