@@ -1,6 +1,6 @@
 # brainstem
 
-ICM project for **BrainScript** and the local agent harness — CLI (`brain`), daemon (`braind`), design, language examples, and implementation planning. **All Rust code** lives under [`src/`](src/CONTEXT.md); the repo root is not a code tree.
+ICM project for **BrainScript** and the local agent harness — CLI (`brain`), daemon (`braind`), design, language examples, and implementation planning. **All Rust code** lives under [`src/`](src/CONTEXT.md); the repo root is not a code tree. GitHub delivery rituals (issues → PR) live under [`delivery/`](delivery/CONTEXT.md).
 
 **Start here:** [design/HANDOVER.md](design/HANDOVER.md)
 
@@ -12,6 +12,7 @@ ICM project for **BrainScript** and the local agent harness — CLI (`brain`), d
 ├── CONTEXT.md
 ├── README.md
 ├── architecture/
+├── delivery/
 ├── design/
 ├── research/
 ├── brainscript/
@@ -32,6 +33,7 @@ ICM project for **BrainScript** and the local agent harness — CLI (`brain`), d
 | Title | Path | Role |
 |-------|------|------|
 | Architecture | [architecture/](architecture/CONTEXT.md) | Proposed `src/` layout, dependencies, C4 model, testing methodology. |
+| Delivery | [delivery/](delivery/CONTEXT.md) | GitHub issue → PR playbooks (beast-mode, beast-master). |
 | Design | [design/](design/CONTEXT.md) | Handover, architecture decisions, planning. |
 | BrainScript | [brainscript/](brainscript/CONTEXT.md) | `.bs` examples and reference programs. |
 | Research | [research/](research/CONTEXT.md) | Comparative study of Rust CLI/daemon and harness projects. |

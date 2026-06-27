@@ -1,0 +1,167 @@
+---
+type: complex
+---
+
+# Playbook: Beast mode
+
+One GitHub issue → one branch → one PR. Agent runs through PR creation; user tests, reviews, merges; agent closes the issue on confirmation.
+
+Index: [delivery/github-discovery.md](../github-discovery.md). Architecture/testing: [architecture/TESTING.md](../../architecture/TESTING.md), [design/HANDOVER.md](../../design/HANDOVER.md).
+
+## When to use
+
+| Trigger | Action |
+|---------|--------|
+| `Let's implement #<n>` | Start ritual |
+| `implement <n>` / `beast mode #<n>` | Start ritual |
+| `Let's go beast mode on issue <n>` | Start ritual |
+
+## Steps
+
+| Step | Phase | Skip when | Next |
+|------|-------|-----------|------|
+| 1 | Load issue | | 2 |
+| 2 | Refine gate | label `refined` + AC present | 3 |
+| 3 | Mark in progress | | 4 |
+| 4 | Branch from `main` | | 5 |
+| 5 | Implement | | 6 |
+| 6 | CI loop | no code changed | 7 |
+| 7 | Commit & push | | 8 |
+| 8 | PR | PR already exists for branch | 10 |
+| 9 | Handoff — **stop** | | 10 |
+| 10 | Feedback | | per type → 6 or 11 |
+| 11 | Resolved | | done |
+
+## Step detail
+
+### 1. Load issue
+
+```bash
+gh issue view <n> --json number,title,body,labels,state,url
+```
+
+| Read | |
+|------|--|
+| Issue body | description + `## Acceptance criteria` |
+| Labels | area hints (`runtime`, `brain-script`, `cli`, …) |
+| Linked Cursor plan | if user or issue references one |
+
+Optional: cache to `.github-cache/issues/<n>.md`.
+
+### 2. Refine gate
+
+| Check | If fail |
+|-------|---------|
+| Label `refined` | Stop — refine first (future **refine-issue** playbook). Do not implement. |
+| `## Acceptance criteria` with content | Same |
+
+### 3. Mark in progress
+
+```bash
+gh issue edit <n> --add-label "in-progress"
+```
+
+User must be in the loop unless they explicitly invoked beast-mode.
+
+### 4. Branch from main
+
+```bash
+git fetch origin main && git checkout main && git pull origin main
+git checkout -b kba/issue<n>-<short-slug>
+```
+
+| Rule | |
+|------|--|
+| Slug | kebab from issue title (≤4 words) |
+
+### 5. Implement
+
+| Rule | |
+|------|--|
+| Scope | issue + acceptance criteria + plan todo only |
+| Code | under `src/` per [architecture/SRC-LAYOUT.md](../../architecture/SRC-LAYOUT.md) |
+| Docs | update affected `CONTEXT.md` when structure changes |
+
+### 6. CI loop (repeat until pass)
+
+Minimum gate (bootstrap):
+
+```bash
+cd src && cargo fmt --check
+cd src && cargo clippy -- -D warnings
+cd src && cargo test
+```
+
+When available, prefer [github-discovery.md](../github-discovery.md) extended gates (`nextest`, `buf lint`, `brain check`).
+
+Fix failures → re-run. Do not proceed with red CI.
+
+### 7. Commit & push
+
+| Rule | |
+|------|--|
+| Commits | one (or minimal logical); message references `#<n>` |
+| When OK | beast-mode invocation = commit OK; else user must ask |
+
+```bash
+git push -u origin HEAD
+```
+
+### 8. PR
+
+```bash
+gh pr create --base main --head kba/issue<n>-<slug> \
+  --title "<title> (#<n>)" \
+  --body "<Summary + Test plan + Closes #<n>>"
+```
+
+Record PR URL and number.
+
+### 9. Handoff — **stop**
+
+| Do | Don't |
+|----|-------|
+| Report PR URL | Start next issue |
+| | Close issue |
+
+User: review → merge PR on GitHub.
+
+### 10. Feedback
+
+| Type | User signal | Action |
+|------|-------------|--------|
+| `changes` | asks for specific changes | fix → step 6 |
+| `pr-comments` | fix PR comments | fetch → fix → step 6 |
+| `merged` | confirms PR merged | step 11 |
+
+```bash
+gh pr view <pr> --comments
+gh api repos/$(gh repo view --json nameWithOwner -q .nameWithOwner)/pulls/<pr>/comments
+```
+
+Optional save: `.github-cache/pr-comments/<pr>.md`.
+
+### 11. Resolved
+
+```bash
+gh issue close <n> --comment "Resolved via PR #<pr>"
+gh issue edit <n> --remove-label "in-progress" 2>/dev/null || true
+```
+
+Mark linked Cursor plan todo `completed` if present.
+
+## Chained playbooks
+
+| Situation | Playbook |
+|-----------|----------|
+| Issue not refined | Stop (future **refine-issue**) |
+| Parallel batch | Parent **[beast-master](beast-master.mdc)** — this playbook steps **1–8** only in subagent |
+
+## Out of scope
+
+| Rule | |
+|------|--|
+| Next issue | not before current PR merged (unless user overrides) |
+| Close issue | not without merge confirmation |
+| PR scope | one issue per PR |
+| GitHub MCP | `gh` CLI only until configured |

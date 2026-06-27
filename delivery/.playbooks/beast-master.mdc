@@ -1,0 +1,96 @@
+---
+type: complex
+---
+
+# Playbook: Beast master
+
+Conductor playbook. Subagents run **[beast-mode](beast-mode.mdc)** steps **1–8** only; parent owns **9–11** (handoff, feedback routing, close issue on merge).
+
+Index: [delivery/github-discovery.md](../github-discovery.md). Step detail for 1–8 → **beast-mode** (do not duplicate step tables here).
+
+## When to use
+
+| Trigger | Role |
+|---------|------|
+| List of refined issue numbers to implement in parallel | Conductor |
+| User confirms merge on an in-flight issue | Conductor |
+| Feedback / PR comment fixes on in-flight issue | Conductor → resume subagent |
+| Single issue in isolated worktree | Subagent (via Task) |
+
+## Conductor workflow
+
+| Step | Action |
+|------|--------|
+| 1 | Load each candidate (`gh issue view`); note dependencies in body or links |
+| 2 | **Propose execution plan** — parallel groups + order → **user accepts before any Task launch** |
+| 3 | For each **unblocked** issue in current group: worktree + launch subagent |
+| 4 | Track registry (in chat): `#<n>` ↔ subagent id ↔ worktree ↔ branch ↔ PR URL |
+| 5 | **Handoff (beast-mode step 9)** — report PR URLs; do not close issues |
+| 6 | On user signal | see Feedback routing |
+| 7 | On merge confirmation | remove worktree → re-evaluate queue → launch newly unblocked issues |
+
+### Parallelism rule
+
+Parallel subagents **only** when an issue has no unresolved dependency on another **in-flight** issue in the batch.
+
+### Worktree (before subagent)
+
+From repo root (parent cwd):
+
+```bash
+git fetch origin main
+git worktree add -b kba/issue<n>-<slug> ../brainstem-wt-issue<n> origin/main
+```
+
+| Path | Branch |
+|------|--------|
+| `../brainstem-wt-issue<n>` (sibling of repo root) | `kba/issue<n>-<slug>` per **beast-mode** |
+
+No secrets copy step — brainstem has no local config files like HyOps.
+
+### Remove worktree (after merge confirmed)
+
+```bash
+git worktree remove ../brainstem-wt-issue<n>
+git branch -d kba/issue<n>-<slug>   # if fully merged
+```
+
+### Launch subagent
+
+Task `generalPurpose` (or `best-of-n-runner` when isolation needed). Prompt must include:
+
+- Issue `#<n>`; worktree absolute path as cwd
+- Follow **`delivery/.playbooks/beast-mode.mdc`** steps **1–8** only
+- Use `gh` CLI for issues/PRs
+- Return: `#<n>`, branch, PR URL
+- Do **not** close issue (parent step 11)
+
+## Feedback routing (parent — beast-mode step 10)
+
+| User signal | Action |
+|-------------|--------|
+| `changes` / `pr-comments` / fix request | **Task resume** same subagent — **beast-mode** step 10 |
+| `merged` on `#<n>` | Remove worktree → **beast-mode** step 11 for that id → re-evaluate queue |
+
+## Subagent scope
+
+| Do | Don't |
+|----|-------|
+| **beast-mode** 1–8 in assigned worktree | Step 9 handoff (parent) |
+| Step 10 when resumed | Step 11 unless parent says merged + resolve |
+| One issue per worktree | Start next issue without parent |
+
+## Chained playbooks
+
+| Situation | Playbook |
+|-----------|----------|
+| Per-issue work | **[beast-mode](beast-mode.mdc)** steps 1–8 |
+| Not refined | Subagent stops at beast-mode step 2 |
+
+## Out of scope
+
+| Rule | |
+|------|--|
+| Change solo **beast-mode** semantics | |
+| Auto-merge PRs | |
+| GitHub MCP setup | `gh` CLI only for now |

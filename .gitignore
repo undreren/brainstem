@@ -23,3 +23,6 @@ src/crates/brain-proto/src/gen/
 brainscript/generated/
 
 .obsidian/
+
+# GitHub delivery session cache
+.github-cache/
