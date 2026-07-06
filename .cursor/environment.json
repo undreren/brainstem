@@ -1,3 +1,3 @@
 {
-  "install": "cd src && cargo fetch 2>/dev/null || true; if [ -n \"$BRAINSTEM_GITHUB_MCP_TOKEN\" ]; then echo \"$BRAINSTEM_GITHUB_MCP_TOKEN\" | gh auth login --with-token; gh auth status; fi"
+  "install": "cd src && cargo fetch 2>/dev/null || true; bash .cursor/scripts/gh-brainstem-auth.sh"
 }
