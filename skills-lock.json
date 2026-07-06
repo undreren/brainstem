@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "skills": {
+    "grill-me": {
+      "source": "undreren/mac-studio-setup",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/grill-me/SKILL.md",
+      "adaptedFor": "brainstem",
+      "note": "Imported and adapted from mac-studio-setup workflow skills"
+    },
+    "grilling": {
+      "source": "undreren/mac-studio-setup",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/grilling/SKILL.md",
+      "adaptedFor": "brainstem"
+    },
+    "capture-backlog-item": {
+      "source": "undreren/mac-studio-setup",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/capture-backlog-item/SKILL.md",
+      "adaptedFor": "brainstem"
+    },
+    "refine-backlog-item": {
+      "source": "undreren/mac-studio-setup",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/refine-backlog-item/SKILL.md",
+      "adaptedFor": "brainstem"
+    },
+    "vertical-slice-plan": {
+      "source": "undreren/mac-studio-setup",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/vertical-slice-plan/SKILL.md",
+      "adaptedFor": "brainstem"
+    },
+    "beast-mode": {
+      "source": "undreren/mac-studio-setup",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/beast-mode/SKILL.md",
+      "adaptedFor": "brainstem"
+    },
+    "beast-master": {
+      "source": "undreren/mac-studio-setup",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/beast-master/SKILL.md",
+      "adaptedFor": "brainstem"
+    }
+  }
+}
