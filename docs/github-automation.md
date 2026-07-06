@@ -94,17 +94,27 @@ Enable toolsets: `issues`, `labels`, `pull_requests`, `repos`, `context`.
 
 ## gh CLI fallback
 
-`.cursor/environment.json` logs `gh` in with `BRAINSTEM_GITHUB_MCP_TOKEN` on agent start. Use when:
+`.cursor/environment.json` runs [`.cursor/scripts/gh-brainstem-auth.sh`](../.cursor/scripts/gh-brainstem-auth.sh) on agent start. That script logs in with `BRAINSTEM_GITHUB_MCP_TOKEN`, **switches the active account to `undreren`**, and smoke-checks `undreren/brainstem` access.
+
+Use `gh` when:
 
 - GitHub MCP is not configured in the environment
 - MCP returns permission errors (re-auth first — see below)
 - You need GraphQL (`blockedBy` / `addBlockedBy`) with no MCP equivalent
 
-Re-auth if the active account is `cursor` (integration token):
+### Cursor integration vs PAT
+
+Cloud VMs often have **two** `gh` accounts: `cursor` (GitHub App integration) and `undreren` (fine-grained PAT). The integration token can create some issues but returns **403** for labels, `gh api user`, and other admin operations:
+
+```text
+HTTP 403: Resource not accessible by integration
+```
+
+**Before any `gh` mutating command**, ensure the PAT is active:
 
 ```bash
-echo "$BRAINSTEM_GITHUB_MCP_TOKEN" | gh auth login --with-token
-gh api user -q .login   # should print: undreren
+bash .cursor/scripts/gh-brainstem-auth.sh
+gh api user -q .login   # must print: undreren
 ```
 
 Verify:
